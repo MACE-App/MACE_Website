@@ -1,7 +1,7 @@
 # MACE Documentation Website
 
 <p align="center">
-  <img src="static/img/app-icon.png" alt="MACE Logo" width="150" height="150">
+  <img src="static/img/logos/default.webp" alt="MACE Logo" width="150" height="150">
 </p>
 
 <p align="center">
