@@ -1,0 +1,348 @@
+/* Channel colours as RGB triplets, so each can be used at any opacity. */
+.wrapper {
+  --rn-green: 52, 199, 89;
+  --rn-orange: 255, 149, 0;
+  --rn-blue: 0, 122, 255;
+  --rn-red: 255, 59, 48;
+  --rn-purple: 175, 82, 222;
+  --rn-grey: 142, 142, 147;
+  margin-top: 1.5rem;
+}
+
+/* ---------- Latest release / latest beta spotlight ---------- */
+
+.spotlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.spotlight {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 16px;
+  border: 1px solid rgba(var(--rn-accent), 0.35);
+  background:
+    linear-gradient(135deg, rgba(var(--rn-accent), 0.16) 0%, rgba(var(--rn-accent), 0.04) 70%),
+    var(--mace-card-bg);
+  box-shadow: var(--mace-shadow-sm);
+}
+
+.spotlight_stable {
+  --rn-accent: var(--rn-green);
+}
+
+.spotlight_beta {
+  --rn-accent: var(--rn-orange);
+}
+
+.spotlightArt {
+  flex-shrink: 0;
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  background: radial-gradient(circle at 50% 55%, rgba(var(--rn-accent), 0.28) 0%, transparent 68%);
+}
+
+.spotlightText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.spotlightEyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--rn-accent));
+}
+
+.spotlightVersion {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.spotlightBlurb {
+  font-size: 0.85rem;
+  color: var(--ifm-font-color-secondary);
+}
+
+.spotlightActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+}
+
+.spotlightButton,
+.spotlightButton:hover {
+  color: #fff;
+  background: rgb(var(--rn-accent));
+  border-color: rgb(var(--rn-accent));
+}
+
+.spotlightButton:hover {
+  filter: brightness(1.08);
+}
+
+.spotlightLink {
+  padding: 0;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ifm-font-color-base);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.spotlightLink:hover {
+  color: rgb(var(--rn-accent));
+}
+
+/* ---------- Channel tabs ---------- */
+
+.listTop {
+  /* Clears the sticky navbar when "Read the notes" scrolls here. */
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+.tabs {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  margin-bottom: 1.5rem;
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--mace-card-border);
+  border-radius: 10px;
+}
+
+.tab {
+  --rn-accent: var(--rn-blue);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ifm-font-color-base);
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.tab_stable {
+  --rn-accent: var(--rn-green);
+}
+
+.tab_beta {
+  --rn-accent: var(--rn-orange);
+}
+
+.tab:hover {
+  color: rgb(var(--rn-accent));
+}
+
+.tabActive,
+.tabActive:hover {
+  color: #fff;
+  background: rgb(var(--rn-accent));
+}
+
+.count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+/* ---------- One release ---------- */
+
+.release {
+  --rn-accent: var(--rn-green);
+  margin-bottom: 1rem;
+  background: var(--mace-card-bg);
+  border: 1px solid var(--mace-card-border);
+  border-left: 4px solid rgb(var(--rn-accent));
+  border-radius: 12px;
+  box-shadow: var(--mace-shadow-sm);
+}
+
+.releaseBeta {
+  --rn-accent: var(--rn-orange);
+}
+
+.release[open] > .summary {
+  background: linear-gradient(90deg, rgba(var(--rn-accent), 0.12), transparent 70%);
+  border-radius: 8px 12px 0 0;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.9rem 1.25rem;
+  cursor: pointer;
+}
+
+.summary:hover .tag {
+  color: rgb(var(--rn-accent));
+}
+
+.tag {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.badge {
+  padding: 0.1rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  border-radius: 999px;
+}
+
+.badgeLatest {
+  background: rgb(var(--rn-green));
+}
+
+.badgeBeta {
+  background: rgb(var(--rn-orange));
+}
+
+.chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.chip {
+  padding: 0.05rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: rgb(var(--rn-chip));
+  background: rgba(var(--rn-chip), 0.13);
+  border-radius: 999px;
+}
+
+.chip_added {
+  --rn-chip: var(--rn-green);
+}
+
+.chip_changed {
+  --rn-chip: var(--rn-blue);
+}
+
+.chip_fixed {
+  --rn-chip: var(--rn-orange);
+}
+
+.chip_removed {
+  --rn-chip: var(--rn-red);
+}
+
+.date {
+  margin-left: auto;
+  font-size: 0.875rem;
+  color: var(--ifm-font-color-secondary);
+}
+
+.body {
+  padding: 0.25rem 1.25rem 1.25rem;
+  border-top: 1px solid var(--mace-card-border);
+}
+
+.body h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  font-size: 1.15rem;
+}
+
+.body h3 {
+  font-size: 1.05rem;
+}
+
+/* Classes below are written into the release-note HTML by enhance(). */
+
+.body :global(.rn-icon) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  font-size: 1rem;
+  background: rgba(var(--rn-accent), 0.14);
+  border-radius: 8px;
+}
+
+.body :global(.rn-pill) {
+  --rn-pill: var(--rn-grey);
+  display: inline-block;
+  margin-right: 0.35rem;
+  padding: 0 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.5rem;
+  letter-spacing: 0.02em;
+  vertical-align: 0.08em;
+  color: rgb(var(--rn-pill));
+  background: rgba(var(--rn-pill), 0.14);
+  border-radius: 999px;
+}
+
+.body :global(.rn-pill--added) {
+  --rn-pill: var(--rn-green);
+}
+
+.body :global(.rn-pill--changed) {
+  --rn-pill: var(--rn-blue);
+}
+
+.body :global(.rn-pill--fixed) {
+  --rn-pill: var(--rn-orange);
+}
+
+.body :global(.rn-pill--removed) {
+  --rn-pill: var(--rn-red);
+}
+
+.body :global(.rn-pill--security) {
+  --rn-pill: var(--rn-purple);
+}
+
+.body :global(.rn-quiet) {
+  margin: 1.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ifm-font-color-secondary);
+}
+
+.githubLink {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.more {
+  display: block;
+  margin: 1.5rem auto 0;
+}
+
+@media (max-width: 600px) {
+  .date {
+    margin-left: 0;
+    width: 100%;
+  }
+}

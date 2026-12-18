@@ -8,6 +8,15 @@ hide_title: true
 <div className="doc-hero">
   <h1 className="doc-hero__title">Documentation Options</h1>
   <div className="doc-hero__body">
+    <div className="doc-hero__figure">
+      <img
+        src="/img/mascots/docs-options-corporate.webp"
+        alt="MACE mascot in a suit and tie"
+        className="doc-hero__mascot"
+        width="440"
+        height="440"
+      />
+    </div>
     <div className="doc-hero__text">
       <p className="doc-hero__lead">Customize what goes into your documentation.</p>
       <p className="doc-hero__sub">The sidebar of the Documentation Builder is organized into five groups: Rule Content, Rule Options, Structure, Branding, and Format Options.</p>

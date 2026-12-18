@@ -7,6 +7,8 @@ import Layout from '@theme/Layout';
 
 import Heading from '@theme/Heading';
 import styles from './index.module.css';
+import siteStats from '@site/src/data/stats.json';
+import {LOGO_OPTIONS} from '@site/src/components/SettingsDemo/logoOptions';
 
 function TerminalAnimation() {
   const commands = [
@@ -278,6 +280,31 @@ function MatrixRain({count = 60, duration = 22}) {
   );
 }
 
+const BREW_COMMAND = 'brew install --cask mace';
+
+// Click-to-copy Homebrew install line for the hero.
+function BrewLine() {
+  const [copied, setCopied] = useState(false);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(BREW_COMMAND);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Clipboard blocked: the command is still on screen to select by hand.
+    }
+  };
+
+  return (
+    <button type="button" className={styles.brewLine} onClick={copy} title="Copy to clipboard">
+      <span className={styles.brewPrompt}>$</span>
+      <code>{BREW_COMMAND}</code>
+      <span className={styles.brewCopy}>{copied ? 'Copied' : 'Copy'}</span>
+    </button>
+  );
+}
+
 function HomepageHeader() {
   const {siteConfig} = useDocusaurusContext();
 
@@ -297,15 +324,19 @@ function HomepageHeader() {
         <p className={clsx('hero__subtitle', styles.heroTagline)}>{siteConfig.tagline}</p>
         <div className={styles.buttons}>
           <Link
-            className={clsx(styles.heroButton, styles.heroButtonPrimary)}
-            to="/docs/intro">
-            Get Started
+            className={clsx(styles.heroButton, styles.heroButtonPrimary, styles.heroButtonWide)}
+            href={siteStats.downloadUrl ?? 'https://github.com/MACE-App/MACE/releases/latest'}>
+            Download {siteStats.version}
           </Link>
           <Link
             className={clsx(styles.heroButton, styles.heroButtonSecondary)}
-            href="https://github.com/MACE-App/MACE/releases/latest">
-            Download
+            to="/docs/intro">
+            Get Started
           </Link>
+        </div>
+        <p className={styles.heroMeta}>Free · macOS 14 or later · Apple Silicon and Intel</p>
+        <div className={styles.brewRow}>
+          <BrewLine />
         </div>
         <a
           href="https://macadmins.org/community/slack/"
@@ -376,12 +407,13 @@ function FeaturesSection() {
 }
 
 function StatsBand() {
-  // Deliberately static, so the numbers are in the HTML on first paint with no
-  // loading state. Rounded down, so they stay true as the real totals climb.
+  // Static at build time, so the numbers are in the HTML on first paint with no
+  // loading state. Downloads and stars come from src/data/stats.json, which
+  // update-version.yml refreshes from GitHub, rounded down to a milestone.
   const stats = [
-    {value: '12,000+', label: 'Downloads'},
+    {value: `${siteStats.downloads.toLocaleString('en-US')}+`, label: 'Downloads'},
     {value: '800+', label: 'Security rules'},
-    {value: '160+', label: 'GitHub stars'},
+    {value: `${siteStats.stars.toLocaleString('en-US')}+`, label: 'GitHub stars'},
   ];
 
   return (
@@ -555,13 +587,15 @@ function ScreenshotCarousel() {
   ];
 
   const [current, setCurrent] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
+    if (paused) return undefined;
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % screenshots.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, [screenshots.length]);
+  }, [screenshots.length, paused]);
 
   return (
     <section className={styles.carousel}>
@@ -569,7 +603,10 @@ function ScreenshotCarousel() {
         <Heading as="h2" className="text--center margin-bottom--lg">
           See MACE in Action
         </Heading>
-        <div className={styles.carouselWrapper}>
+        <div
+          className={styles.carouselWrapper}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}>
           <div className={styles.carouselTrack} style={{ transform: `translateX(-${current * 100}%)` }}>
             {screenshots.map((shot, idx) => (
               <div key={idx} className={styles.carouselSlide}>
@@ -597,11 +634,38 @@ function ScreenshotCarousel() {
   );
 }
 
+const CROWD_POOL = LOGO_OPTIONS.filter((o) => o.group === 'Characters').map((o) => o.file);
+const CROWD_DEFAULT = ['firefighter', 'terminal-wizard', 'astronaut', 'bob-ross', 'corporate'];
+
+// Five character mascots above the closing call to action. The server renders
+// a fixed line-up; each visit then draws its own five at random.
+function CtaCrowd() {
+  const [crowd, setCrowd] = useState(CROWD_DEFAULT);
+
+  useEffect(() => {
+    const pool = [...CROWD_POOL];
+    for (let i = pool.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    setCrowd(pool.slice(0, CROWD_DEFAULT.length));
+  }, []);
+
+  return (
+    <div className={styles.ctaCrowd} aria-hidden="true">
+      {crowd.map((file) => (
+        <img key={file} src={`/img/logos/${file}.webp`} alt="" width="256" height="256" loading="lazy" />
+      ))}
+    </div>
+  );
+}
+
 function CTASection() {
   return (
     <section className={styles.cta}>
       <MatrixRain />
       <div className="container">
+        <CtaCrowd />
         <Heading as="h2" className="text--center">
           Ready to Simplify Apple Compliance?
         </Heading>
@@ -626,7 +690,6 @@ function CTASection() {
 }
 
 export default function Home() {
-  const {siteConfig} = useDocusaurusContext();
   return (
     <Layout
       title="macOS Advanced Compliance Editor"

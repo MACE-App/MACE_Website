@@ -8,6 +8,15 @@ hide_title: true
 <div className="doc-hero">
   <h1 className="doc-hero__title">Documentation</h1>
   <div className="doc-hero__body">
+    <div className="doc-hero__figure">
+      <img
+        src="/img/mascots/docs-writing.webp"
+        alt="MACE mascot writing on a clipboard"
+        className="doc-hero__mascot"
+        width="440"
+        height="440"
+      />
+    </div>
     <div className="doc-hero__text">
       <p className="doc-hero__lead">Generate professional compliance documentation in seven formats, with a live preview.</p>
       <p className="doc-hero__sub">Create guides for auditors, technical teams, or management with customizable content and branding.</p>

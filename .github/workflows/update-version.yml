@@ -1,4 +1,4 @@
-name: Update Latest Release Version
+name: Update Release Info
 
 on:
   schedule:
@@ -16,20 +16,74 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
-      - name: Fetch latest release tag
+      - name: Update banner, release notes, and stats
         id: release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG=$(curl -s https://api.github.com/repos/MACE-App/MACE/releases/latest | jq -r '.tag_name')
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
+          TMP=$(mktemp)
 
-      - name: Update version in config
-        run: |
-          sed -i "s|Latest release: <a href=\"https://github.com/MACE-App/MACE/releases/latest\">.*</a>|Latest release: <a href=\"https://github.com/MACE-App/MACE/releases/latest\">${{ steps.release.outputs.tag }}</a>|" docusaurus.config.js
+          # Every published release, newest first, with GitHub's rendered HTML for the release notes.
+          gh api --paginate --slurp 'repos/MACE-App/MACE/releases?per_page=100' \
+            -H 'Accept: application/vnd.github.html+json' \
+            | jq '[add[] | select(.draft | not)] | sort_by(.published_at) | reverse' > "$TMP"
+
+          # Newest stable release, plus the newest pre-release only if it is newer than that stable.
+          # Compared by publish date, since beta tags are not strictly semver (e.g. v1.3.0.-beta.4).
+          STABLE=$(jq -r '[.[] | select(.prerelease | not)] | first | .tag_name // empty' "$TMP")
+          BETA=$(jq -r 'first | select(.prerelease) | .tag_name // empty' "$TMP")
+
+          # Never write an empty/"null" version into the site if the API call went wrong.
+          VALID='^[A-Za-z0-9._-]+$'
+          if [[ ! "$STABLE" =~ $VALID ]]; then
+            echo "Could not determine latest stable release (got '$STABLE')" >&2
+            exit 1
+          fi
+          if [[ -n "$BETA" && ! "$BETA" =~ $VALID ]]; then
+            echo "Ignoring unexpected beta tag '$BETA'" >&2
+            BETA=""
+          fi
+
+          BANNER="Latest release: <a href=\"https://github.com/MACE-App/MACE/releases/latest\">$STABLE</a>"
+          BANNER_ID="release-$STABLE"
+          LABEL="$STABLE"
+          if [[ -n "$BETA" ]]; then
+            BANNER="$BANNER · Latest beta: <a href=\"https://github.com/MACE-App/MACE/releases/tag/$BETA\">$BETA</a>"
+            BANNER_ID="$BANNER_ID-beta-$BETA"
+            LABEL="$STABLE (beta $BETA)"
+          fi
+
+          # The banner id changes with the versions, so a dismissed banner comes back for a new release or beta.
+          BANNER="$BANNER" BANNER_ID="$BANNER_ID" perl -i -pe '
+            s|Latest release: <a .*</a>(?=\x27,\s*$)|$ENV{BANNER}|;
+            s|^(\s*id: )\x27[^\x27]*\x27(?=, // set by update-version\.yml)|$1\x27$ENV{BANNER_ID}\x27|;
+          ' docusaurus.config.js
+
+          # Release notes for the What's New page. Early alpha/beta tags were not flagged as
+          # pre-releases on GitHub, so the tag name counts too.
+          mkdir -p src/data
+          jq '[.[] | {tag: .tag_name, name, prerelease: (.prerelease or (.tag_name | test("alpha|beta|rc"; "i"))), published_at, url: .html_url, html: (.body_html // "")}]' "$TMP" > src/data/releases.json
+
+          # Homepage stats, rounded down so the site only changes when a milestone is crossed,
+          # plus the latest stable version and a direct link to its installer.
+          # Downloads counts every release asset (installer .dmg files and in-app update zips).
+          STARS=$(gh api repos/MACE-App/MACE --jq '.stargazers_count')
+          DOWNLOADS=$(jq '[.[].assets[]?.download_count] | add // 0' "$TMP")
+          if [[ "$STARS" =~ ^[0-9]+$ && "$DOWNLOADS" =~ ^[0-9]+$ && "$DOWNLOADS" -gt 0 ]]; then
+            DMG=$(jq -r '[.[] | select(.prerelease | not)] | first | [.assets[]? | select(.name | endswith(".dmg")) | .browser_download_url] | first // empty' "$TMP")
+            jq -n --argjson d "$DOWNLOADS" --argjson s "$STARS" --arg v "$STABLE" --arg u "$DMG" \
+              '{downloads: ($d - $d % 1000), stars: ($s - $s % 10), version: $v, downloadUrl: (if $u == "" then null else $u end)}' > src/data/stats.json
+          else
+            echo "Skipping stats update (stars='$STARS', downloads='$DOWNLOADS')" >&2
+          fi
+
+          echo "label=$LABEL" >> "$GITHUB_OUTPUT"
 
       - name: Check for changes
         id: diff
         run: |
-          if git diff --quiet; then
+          if [ -z "$(git status --porcelain)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -37,11 +91,13 @@ jobs:
 
       - name: Commit and push
         if: steps.diff.outputs.changed == 'true'
+        env:
+          LABEL: ${{ steps.release.outputs.label }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docusaurus.config.js
-          git commit -m "Update latest release version to ${{ steps.release.outputs.tag }}"
+          git add docusaurus.config.js src/data
+          git commit -m "Update latest release version to $LABEL"
           git push
 
       - name: Trigger deploy

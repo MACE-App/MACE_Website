@@ -1,0 +1,155 @@
+.gallery {
+  margin-top: 1.5rem;
+}
+
+.today {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2.5rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 149, 0, 0.35);
+  background:
+    linear-gradient(135deg, rgba(255, 149, 0, 0.16) 0%, rgba(0, 122, 255, 0.08) 100%),
+    var(--mace-card-bg);
+  box-shadow: var(--mace-shadow-sm);
+}
+
+.today img {
+  flex-shrink: 0;
+  width: 140px;
+  height: 140px;
+}
+
+.today > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.todayEyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mace-accent-orange);
+}
+
+.todayName {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.todayNote {
+  font-size: 0.9rem;
+  color: var(--ifm-font-color-secondary);
+}
+
+.group {
+  margin-bottom: 2.5rem;
+}
+
+.groupCount {
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  vertical-align: middle;
+  color: var(--ifm-color-primary);
+  background: rgba(0, 122, 255, 0.12);
+  border-radius: 999px;
+}
+
+.groupNote {
+  color: var(--ifm-font-color-secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 0.9rem;
+}
+
+.tile {
+  position: relative;
+  margin: 0;
+  padding: 0.75rem 0.5rem 0.85rem;
+  text-align: center;
+  background: var(--mace-card-bg);
+  border: 1px solid var(--mace-card-border);
+  border-radius: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--ifm-color-primary);
+  box-shadow: var(--mace-shadow-md);
+}
+
+.tile img {
+  width: 104px;
+  height: 104px;
+  transition: transform 0.2s ease;
+}
+
+.tile:hover img {
+  transform: scale(1.08) rotate(-2deg);
+}
+
+.tile figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin-top: 0.35rem;
+}
+
+.name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.when {
+  min-height: 1.1rem;
+  font-size: 0.75rem;
+  color: var(--ifm-font-color-secondary);
+}
+
+.tileToday {
+  border-color: var(--mace-accent-orange);
+  box-shadow: 0 0 0 2px rgba(255, 149, 0, 0.25);
+}
+
+.todayBadge {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  padding: 0.05rem 0.45rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--mace-accent-orange);
+  border-radius: 999px;
+}
+
+@media (max-width: 600px) {
+  .today {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .tile img {
+    transition: none;
+  }
+
+  .tile:hover,
+  .tile:hover img {
+    transform: none;
+  }
+}

@@ -68,6 +68,13 @@ function withinLunarNewYear(d) {
   return within1Day(d, m, day);
 }
 
+// Day of the month the nth `weekday` lands on (e.g. 2nd Sunday of May).
+function dayOfNthWeekday(d, month, weekday, ordinal) {
+  const first = new Date(d.getFullYear(), month - 1, 1);
+  const shift = (weekday - first.getDay() + 7) % 7;
+  return 1 + shift + (ordinal - 1) * 7;
+}
+
 function dayOfYear(d) {
   return daysBetween(new Date(d.getFullYear(), 0, 1), d) + 1;
 }
@@ -80,25 +87,63 @@ export function scheduledLogo(date = new Date()) {
   // National days: narrow windows, checked first
   if (withinLunarNewYear(date)) return 'logo_lunar_new_year';
   if (month === 1 && day >= 27 && day <= 29) return 'logo_puzzle';
+  // Rubber Duck Day (Jan 13) and Penguin Awareness Day (Jan 20). The penguin's
+  // window overlaps MLK Day (third Monday): MLK Day itself always wins.
+  if (month === 1 && day !== dayOfNthWeekday(date, 1, 1, 3)) {
+    if (within1Day(date, 1, 13)) return 'logo_rubber_duck';
+    if (within1Day(date, 1, 20)) return 'logo_penguin';
+  }
   if (within1Day(date, 1, 24)) return 'logo_mac_day';
   if (within1Day(date, 1, 31)) return 'logo_hot_chocolate';
   if (month === 2 && day >= 2 && day <= 4) return 'logo_groundhog';
   if (within1Day(date, 2, 9)) return 'logo_pizza';
+  // MAR10 takes Mar 9-11 out of the St. Patrick's window
+  if (within1Day(date, 3, 10)) return 'logo_mario_day';
   if (within1Day(date, 3, 14)) return 'logo_pi';
   if (within1Day(date, 4, 1)) return 'logo_april_fools';
+  // 4/04 outranks the Easter window, except on Easter Sunday itself
+  if (within1Day(date, 4, 4) && !withinEasterWindow(date, 0, 0)) return 'logo_404';
   if (within1Day(date, 4, 15)) return 'logo_tax_day';
+  // Early May is shared: May 4 and 5 stay with Star Wars / Cinco, May 6 is
+  // always the nurse, the teacher takes the rest of its school week, and the
+  // nurse takes what is left of May 7-12 except Mother's Day itself.
+  if (month === 5) {
+    const firstMonday = dayOfNthWeekday(date, 5, 1, 1);
+    const mothersDay = dayOfNthWeekday(date, 5, 0, 2);
+    const inTeacherWeek = day >= firstMonday && day <= firstMonday + 4;
+    // Harry Potter Day (May 2) with May 1 as its eve; each day yields when it
+    // is the Monday that opens Teacher Appreciation Week.
+    if ((day === 2 && firstMonday !== 2) || (day === 1 && firstMonday !== 1)) {
+      return 'logo_harry_potter';
+    }
+    // Towel Day (May 24-26); Memorial Day itself always wins.
+    const memorialDay = firstMonday + 28 <= 31 ? firstMonday + 28 : firstMonday + 21;
+    if (day >= 24 && day <= 26 && day !== memorialDay) return 'logo_towel_day';
+    if (day >= 19 && day <= 21) return 'logo_bee_day';
+    if (day === 6) return 'logo_nurse';
+    if (inTeacherWeek && day !== 4 && day !== 5) return 'logo_teacher';
+    if (day >= 7 && day <= 12 && day !== mothersDay) return 'logo_nurse';
+  }
   if (month === 5 && day === 5) return 'logo_cinco_de_mayo';
   if (within1Day(date, 5, 4)) return 'logo_star_wars';
+  // Ghostbusters Day (Jun 7-9); Donut Day keeps its Friday when that is Jun 7
+  if (within1Day(date, 6, 8) && day !== dayOfNthWeekday(date, 6, 5, 1)) return 'logo_ghostbusters';
   if (month === 7 && day === 1) return 'logo_canada_day';
   if (month === 7 && day === 14) return 'logo_bastille_day';
   if (within1DayOfNthWeekday(date, 7, 0, 3)) return 'logo_ice_cream';
   if (within1Day(date, 7, 16)) return 'logo_cherry_day';
+  // National French Fry Day: second Friday of July
+  if (within1DayOfNthWeekday(date, 7, 5, 2)) return 'logo_french_fry';
   if (within1Day(date, 8, 8)) return 'logo_cat_day';
   if (within1Day(date, 8, 10)) return 'logo_smores';
   if (within1Day(date, 8, 15)) return 'logo_relaxation_day';
   if (within1Day(date, 8, 26)) return 'logo_dog_day';
+  // Star Trek Day (Sep 7-9); Labor Day keeps its Monday when that is Sep 7
+  if (within1Day(date, 9, 8) && day !== dayOfNthWeekday(date, 9, 1, 1)) return 'logo_star_trek';
   if (Math.abs(dayOfYear(date) - 256) <= 1) return 'logo_programmers_day';
   if (within1Day(date, 9, 19)) return 'logo_pirate_day';
+  // Hobbit Day is Sep 22; skips Sep 21 so the Day of Peace keeps its date
+  if (month === 9 && (day === 22 || day === 23)) return 'logo_hobbit_day';
   if (within1Day(date, 9, 29)) return 'logo_coffee';
   if (within1Day(date, 10, 10)) return 'logo_mental_health';
   if (within1Day(date, 10, 14)) return 'logo_dessert_day';

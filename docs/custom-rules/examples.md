@@ -8,6 +8,15 @@ hide_title: true
 <div className="doc-hero">
   <h1 className="doc-hero__title">Examples</h1>
   <div className="doc-hero__body">
+    <div className="doc-hero__figure">
+      <img
+        src="/img/mascots/examples-teacher.webp"
+        alt="MACE mascot as a teacher with a pointer and a book"
+        className="doc-hero__mascot"
+        width="440"
+        height="440"
+      />
+    </div>
     <div className="doc-hero__text">
       <p className="doc-hero__lead">Sample custom rules to learn from and adapt.</p>
       <p className="doc-hero__sub">Copy these examples and modify them for your organization's needs.</p>

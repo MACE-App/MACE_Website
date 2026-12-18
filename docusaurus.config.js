@@ -156,9 +156,11 @@ const config = {
         {name: 'twitter:creator', content: '@cocopuff2u'},
       ],
       announcementBar: {
-        id: 'v1_release',
-        content: '🎉 MACE is here! Latest release: <a href="https://github.com/MACE-App/MACE/releases/latest">v1.2.4</a>',
-        backgroundColor: '#34C759',
+        id: 'release-v1.2.4-beta-v1.3.0.-beta.4', // set by update-version.yml
+        content: '🎉 MACE is here! Latest release: <a href="https://github.com/MACE-App/MACE/releases/latest">v1.2.4</a> · Latest beta: <a href="https://github.com/MACE-App/MACE/releases/tag/v1.3.0.-beta.4">v1.3.0.-beta.4</a>',
+        // Light-mode colour. components.css sets the bar's colours for both themes
+        // (a darker blue in dark mode), so change it there too.
+        backgroundColor: '#007AFF',
         textColor: '#ffffff',
         isCloseable: true,
       },
@@ -203,6 +205,20 @@ const config = {
             to: '/docs/baseline-compare/overview',
             label: 'Compare',
             position: 'left',
+          },
+          {
+            type: 'dropdown',
+            label: 'More',
+            position: 'left',
+            items: [
+              {to: '/docs/custom-rules/overview', label: 'Custom Rules'},
+              {to: '/docs/reference/settings', label: 'Settings'},
+              {to: '/docs/beta/overview', label: 'Beta Testers'},
+              {to: '/docs/whats-new', label: "What's New"},
+              {to: '/docs/roadmap', label: 'Roadmap'},
+              {to: '/docs/mascots', label: 'Meet the Mascots'},
+              {to: '/docs/community', label: 'Community'},
+            ],
           },
           {
             href: 'https://github.com/MACE-App/MACE/releases/latest',
@@ -257,11 +273,31 @@ const config = {
                 label: 'Baseline Compare',
                 to: '/docs/baseline-compare/overview',
               },
+              {
+                label: 'Custom Rules',
+                to: '/docs/custom-rules/overview',
+              },
+              {
+                label: 'Settings',
+                to: '/docs/reference/settings',
+              },
             ],
           },
           {
             title: 'Community',
             items: [
+              {
+                label: 'Community Hub',
+                to: '/docs/community',
+              },
+              {
+                label: 'Beta Testers',
+                to: '/docs/beta/overview',
+              },
+              {
+                label: 'Roadmap',
+                to: '/docs/roadmap',
+              },
               {
                 label: 'GitHub Discussions',
                 href: 'https://github.com/mace-app/mace/discussions',
@@ -275,6 +311,14 @@ const config = {
           {
             title: 'More',
             items: [
+              {
+                label: "What's New",
+                to: '/docs/whats-new',
+              },
+              {
+                label: 'Meet the Mascots',
+                to: '/docs/mascots',
+              },
               {
                 label: 'MACE GitHub',
                 href: 'https://github.com/mace-app/mace',

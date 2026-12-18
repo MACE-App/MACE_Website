@@ -8,6 +8,15 @@ hide_title: true
 <div className="doc-hero">
   <h1 className="doc-hero__title">Declarative Device Management (DDM)</h1>
   <div className="doc-hero__body">
+    <div className="doc-hero__figure">
+      <img
+        src="/img/mascots/ddm-shield.webp"
+        alt="MACE mascot holding up a shield"
+        className="doc-hero__mascot"
+        width="440"
+        height="440"
+      />
+    </div>
     <div className="doc-hero__text">
       <p className="doc-hero__lead">Apple's modern device management framework for autonomous policy enforcement.</p>
       <p className="doc-hero__sub">The device enforces settings on its own. No more waiting for MDM commands.</p>

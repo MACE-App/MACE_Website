@@ -8,6 +8,15 @@ hide_title: true
 <div className="doc-hero">
   <h1 className="doc-hero__title">Build</h1>
   <div className="doc-hero__body">
+    <div className="doc-hero__figure">
+      <img
+        src="/img/mascots/build-blueprint.webp"
+        alt="MACE mascot holding a pencil in front of a blueprint"
+        className="doc-hero__mascot"
+        width="440"
+        height="440"
+      />
+    </div>
     <div className="doc-hero__text">
       <p className="doc-hero__lead">Generate deployment-ready artifacts from your compliance baseline.</p>
       <p className="doc-hero__sub">Scripts, configuration profiles, DDM declarations, and more with a single build operation.</p>

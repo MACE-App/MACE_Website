@@ -8,6 +8,15 @@ hide_title: true
 <div className="doc-hero">
   <h1 className="doc-hero__title">Rule Structure</h1>
   <div className="doc-hero__body">
+    <div className="doc-hero__figure">
+      <img
+        src="/img/mascots/rule-structure-binary.webp"
+        alt="MACE mascot in front of a sheet of binary code"
+        className="doc-hero__mascot"
+        width="440"
+        height="440"
+      />
+    </div>
     <div className="doc-hero__text">
       <p className="doc-hero__lead">Learn the mSCP YAML format for writing custom rules.</p>
       <p className="doc-hero__sub">Required fields, optional fields, and how they all fit together.</p>

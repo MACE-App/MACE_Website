@@ -8,6 +8,15 @@ hide_title: true
 <div className="doc-hero">
   <h1 className="doc-hero__title">Compliance Editor</h1>
   <div className="doc-hero__body">
+    <div className="doc-hero__figure">
+      <img
+        src="/img/mascots/editor-checklist.webp"
+        alt="MACE mascot holding a pencil beside a checklist"
+        className="doc-hero__mascot"
+        width="440"
+        height="440"
+      />
+    </div>
     <div className="doc-hero__text">
       <p className="doc-hero__lead">Your central workspace for managing security rules.</p>
       <p className="doc-hero__sub">Browse, search, and customize hundreds of compliance rules from mSCP baselines all in one powerful interface.</p>

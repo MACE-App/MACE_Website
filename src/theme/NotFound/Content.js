@@ -12,6 +12,11 @@ const funnyMessages = [
   "This page was removed during remediation.",
 ];
 
+const mascots = [
+  { src: "/img/mascots/confused-404.webp", alt: "MACE mascot looking confused" },
+  { src: "/img/mascots/not-found-404.webp", alt: "MACE mascot holding a 404 Not Found sign" },
+];
+
 const terminalJokes = [
   { cmd: "defaults read /this-page", output: "Domain /this-page does not exist" },
   { cmd: "spctl --assess /this-page", output: "rejected (page not found on this planet)" },
@@ -27,6 +32,9 @@ const terminalJokes = [
 export default function NotFoundContent() {
   const [message] = useState(() =>
     funnyMessages[Math.floor(Math.random() * funnyMessages.length)]
+  );
+  const [mascot] = useState(() =>
+    mascots[Math.floor(Math.random() * mascots.length)]
   );
   const [joke] = useState(() =>
     terminalJokes[Math.floor(Math.random() * terminalJokes.length)]
@@ -60,8 +68,8 @@ export default function NotFoundContent() {
       </div>
       <div className={styles.content}>
         <img
-          src="/img/mascots/confused-404.webp"
-          alt="MACE mascot looking confused"
+          src={mascot.src}
+          alt={mascot.alt}
           className={styles.mascot}
         />
         <h1 className={styles.errorCode}>

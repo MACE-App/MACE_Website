@@ -8,6 +8,15 @@ hide_title: true
 <div className="doc-hero">
   <h1 className="doc-hero__title">Baseline Compare</h1>
   <div className="doc-hero__body">
+    <div className="doc-hero__figure">
+      <img
+        src="/img/mascots/compare-government.webp"
+        alt="MACE mascot in glasses and a staff badge, standing in front of a blueprint"
+        className="doc-hero__mascot"
+        width="440"
+        height="440"
+      />
+    </div>
     <div className="doc-hero__text">
       <p className="doc-hero__lead">See exactly where two baselines differ.</p>
       <p className="doc-hero__sub">Put any two frameworks, OS releases, mSCP sources, or your own projects side by side, then search, filter, and export the result.</p>

@@ -1,21 +1,27 @@
 ---
 sidebar_position: 2
 description: Download and install MACE on macOS. Simple drag-and-drop installation with no dependencies required.
+title: "Installation"
+hide_title: true
 ---
 
-# Installation
-
-<div style={{textAlign: 'center'}}>
-
-<img src="/img/app-icon.webp" alt="MACE" style={{width: '100px', height: '100px', marginBottom: '1.5rem'}} />
-
-<p style={{fontSize: '1.3rem', fontWeight: '500', marginBottom: '0.5rem'}}>
-  One self-contained <code>.app</code>. Nothing else to install.
-</p>
-<p style={{fontSize: '1rem', color: 'var(--ifm-font-color-secondary)', marginBottom: '2rem'}}>
-  One native macOS application, with no installer to run and nothing else to set up.
-</p>
-
+<div className="doc-hero">
+  <h1 className="doc-hero__title">Installation</h1>
+  <div className="doc-hero__body">
+    <div className="doc-hero__figure">
+      <img
+        src="/img/mascots/install-astronaut.webp"
+        alt="MACE mascot in an astronaut suit, ready for launch"
+        className="doc-hero__mascot"
+        width="440"
+        height="440"
+      />
+    </div>
+    <div className="doc-hero__text">
+      <p className="doc-hero__lead">One self-contained <code>.app</code>. Nothing else to install.</p>
+      <p className="doc-hero__sub">One native macOS application, with no installer to run and nothing else to set up.</p>
+    </div>
+  </div>
 </div>
 
 <div className="icon-table-centered">
