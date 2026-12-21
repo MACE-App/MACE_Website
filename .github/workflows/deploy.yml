@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # full history, so the sitemap gets real last-modified dates
 
       - name: Setup Node.js
         uses: actions/setup-node@v4

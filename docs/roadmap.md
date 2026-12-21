@@ -5,6 +5,11 @@ title: Roadmap
 description: What's being worked on now and the features planned for future versions of MACE, shaped by community feedback.
 hide_title: true
 ---
+<head>
+  <title>MACE Roadmap</title>
+  <meta property="og:title" content="MACE Roadmap" />
+</head>
+
 
 <div className="doc-hero">
   <h1 className="doc-hero__title">Roadmap</h1>

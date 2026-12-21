@@ -4,6 +4,11 @@ description: Create and manage MACE projects containing compliance frameworks, c
 title: "Projects"
 hide_title: true
 ---
+<head>
+  <title>MACE Projects: Manage macOS Compliance Baselines</title>
+  <meta property="og:title" content="MACE Projects: Manage macOS Compliance Baselines" />
+</head>
+
 
 <div className="doc-hero">
   <h1 className="doc-hero__title">Projects</h1>

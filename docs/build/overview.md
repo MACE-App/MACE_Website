@@ -4,6 +4,11 @@ description: Generate deployment-ready compliance artifacts including scripts, c
 title: "Build"
 hide_title: true
 ---
+<head>
+  <title>Build macOS Compliance Scripts, Profiles &amp; DDM | MACE</title>
+  <meta property="og:title" content="Build macOS Compliance Scripts, Profiles &amp; DDM | MACE" />
+</head>
+
 
 <div className="doc-hero">
   <h1 className="doc-hero__title">Build</h1>

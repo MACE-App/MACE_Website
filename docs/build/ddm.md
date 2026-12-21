@@ -4,6 +4,11 @@ description: Generate Declarative Device Management declarations for Apple's mod
 title: "Declarative Device Management (DDM)"
 hide_title: true
 ---
+<head>
+  <title>Declarative Device Management (DDM) for macOS Compliance | MACE</title>
+  <meta property="og:title" content="Declarative Device Management (DDM) for macOS Compliance | MACE" />
+</head>
+
 
 <div className="doc-hero">
   <h1 className="doc-hero__title">Declarative Device Management (DDM)</h1>

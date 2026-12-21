@@ -4,6 +4,11 @@ description: Sample custom rules for preference checks, third-party apps, ODV va
 title: "Examples"
 hide_title: true
 ---
+<head>
+  <title>Custom mSCP Rule Examples | MACE</title>
+  <meta property="og:title" content="Custom mSCP Rule Examples | MACE" />
+</head>
+
 
 <div className="doc-hero">
   <h1 className="doc-hero__title">Examples</h1>

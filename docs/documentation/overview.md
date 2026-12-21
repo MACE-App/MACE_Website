@@ -4,6 +4,11 @@ description: Generate professional compliance documentation in PDF, HTML, Markdo
 title: "Documentation"
 hide_title: true
 ---
+<head>
+  <title>Generate macOS Security Compliance Documentation | MACE</title>
+  <meta property="og:title" content="Generate macOS Security Compliance Documentation | MACE" />
+</head>
+
 
 <div className="doc-hero">
   <h1 className="doc-hero__title">Documentation</h1>

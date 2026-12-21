@@ -4,6 +4,11 @@ description: Create custom compliance rules using mSCP YAML format that integrat
 title: "Custom Rules"
 hide_title: true
 ---
+<head>
+  <title>Writing Custom mSCP Compliance Rules | MACE</title>
+  <meta property="og:title" content="Writing Custom mSCP Compliance Rules | MACE" />
+</head>
+
 
 <div className="doc-hero">
   <h1 className="doc-hero__title">Custom Rules</h1>

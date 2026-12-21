@@ -4,6 +4,11 @@ description: Compare two compliance baselines side by side in MACE. See which ru
 title: "Baseline Compare"
 hide_title: true
 ---
+<head>
+  <title>Compare macOS Security Baselines Side by Side | MACE</title>
+  <meta property="og:title" content="Compare macOS Security Baselines Side by Side | MACE" />
+</head>
+
 
 <div className="doc-hero">
   <h1 className="doc-hero__title">Baseline Compare</h1>

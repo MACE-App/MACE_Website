@@ -24,6 +24,9 @@ const config = {
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/',
+  // GitHub Pages serves /docs/page as a 301 to /docs/page/. Emitting the slash
+  // keeps canonical URLs, the sitemap and internal links on the URL that is served.
+  trailingSlash: true,
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
@@ -83,6 +86,12 @@ const config = {
         '@context': 'https://schema.org',
         '@type': 'SoftwareApplication',
         name: 'MACE',
+        alternateName: 'macOS Advanced Compliance Editor',
+        url: 'https://getmace.com/',
+        image: 'https://getmace.com/img/android-chrome-512x512.png',
+        screenshot: 'https://getmace.com/img/social-card.png',
+        downloadUrl: 'https://github.com/MACE-App/MACE/releases/latest',
+        sameAs: ['https://github.com/MACE-App/MACE'],
         applicationCategory: 'SecurityApplication',
         operatingSystem: 'macOS',
         description: 'macOS Advanced Compliance Editor - A native macOS application for managing security compliance baselines using mSCP.',
@@ -95,6 +104,19 @@ const config = {
           price: '0',
           priceCurrency: 'USD',
         },
+      }),
+    },
+    {
+      tagName: 'script',
+      attributes: {
+        type: 'application/ld+json',
+      },
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'MACE',
+        alternateName: 'macOS Advanced Compliance Editor',
+        url: 'https://getmace.com/',
       }),
     },
   ],
@@ -132,6 +154,12 @@ const config = {
             'https://github.com/mace-app/mace_website/edit/main/',
         },
         blog: false,
+        sitemap: {
+          lastmod: 'date',
+          changefreq: null,
+          priority: null,
+          ignorePatterns: ['/404', '/404/', '/search', '/search/'],
+        },
         theme: {
           customCss: './src/css/custom.css',
         },

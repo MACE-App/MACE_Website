@@ -4,6 +4,11 @@ description: Configure documentation content, structure, branding, and format-sp
 title: "Documentation Options"
 hide_title: true
 ---
+<head>
+  <title>Compliance Documentation Options &amp; Branding | MACE</title>
+  <meta property="og:title" content="Compliance Documentation Options &amp; Branding | MACE" />
+</head>
+
 
 <div className="doc-hero">
   <h1 className="doc-hero__title">Documentation Options</h1>

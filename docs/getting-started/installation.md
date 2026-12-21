@@ -4,6 +4,11 @@ description: Download and install MACE on macOS. Simple drag-and-drop installati
 title: "Installation"
 hide_title: true
 ---
+<head>
+  <title>Install MACE on macOS</title>
+  <meta property="og:title" content="Install MACE on macOS" />
+</head>
+
 
 <div className="doc-hero">
   <h1 className="doc-hero__title">Installation</h1>

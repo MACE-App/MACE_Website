@@ -4,6 +4,11 @@ description: Run real-time compliance audits on your Mac and identify compliant,
 title: "Audit"
 hide_title: true
 ---
+<head>
+  <title>Audit macOS Compliance Against STIG, CIS &amp; NIST Baselines | MACE</title>
+  <meta property="og:title" content="Audit macOS Compliance Against STIG, CIS &amp; NIST Baselines | MACE" />
+</head>
+
 
 <div className="doc-hero">
   <h1 className="doc-hero__title">Audit</h1>

@@ -3,6 +3,11 @@ sidebar_position: 1
 slug: /intro
 description: MACE is a native macOS app for managing security compliance baselines. A GUI for mSCP, the NIST-hosted macOS Security Compliance Project, built for Mac admins.
 ---
+<head>
+  <title>MACE: A GUI for the macOS Security Compliance Project (mSCP)</title>
+  <meta property="og:title" content="MACE: A GUI for the macOS Security Compliance Project (mSCP)" />
+</head>
+
 
 # Introduction
 

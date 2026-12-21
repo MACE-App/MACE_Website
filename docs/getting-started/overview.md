@@ -4,6 +4,11 @@ description: Learn how MACE works, from government-sourced security data through
 title: "How MACE Works"
 hide_title: true
 ---
+<head>
+  <title>How MACE Works: mSCP Baselines to Deployment</title>
+  <meta property="og:title" content="How MACE Works: mSCP Baselines to Deployment" />
+</head>
+
 
 <div className="doc-hero">
   <h1 className="doc-hero__title">How MACE Works</h1>

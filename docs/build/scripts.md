@@ -4,6 +4,11 @@ description: Create shell scripts for compliance auditing and remediation that d
 title: "Scripts"
 hide_title: true
 ---
+<head>
+  <title>macOS Compliance Audit &amp; Remediation Scripts | MACE</title>
+  <meta property="og:title" content="macOS Compliance Audit &amp; Remediation Scripts | MACE" />
+</head>
+
 
 <div className="doc-hero">
   <h1 className="doc-hero__title">Scripts</h1>

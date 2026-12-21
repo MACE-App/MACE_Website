@@ -4,6 +4,11 @@ description: Configure MACE settings across the General, Appearance, Advanced, a
 title: "Settings"
 hide_title: true
 ---
+<head>
+  <title>MACE Settings Reference</title>
+  <meta property="og:title" content="MACE Settings Reference" />
+</head>
+
 
 import {ThemePicker, LogoSettings} from '@site/src/components/SettingsDemo';
 

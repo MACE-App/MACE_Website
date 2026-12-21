@@ -4,6 +4,11 @@ description: Analyze audit results, filter by status, and understand what each c
 title: "Audit Results"
 hide_title: true
 ---
+<head>
+  <title>Reading macOS Compliance Audit Results | MACE</title>
+  <meta property="og:title" content="Reading macOS Compliance Audit Results | MACE" />
+</head>
+
 
 <div className="doc-hero">
   <h1 className="doc-hero__title">Audit Results</h1>

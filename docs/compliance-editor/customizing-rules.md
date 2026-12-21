@@ -4,6 +4,11 @@ description: Customize compliance rules by adjusting ODV values, excluding rules
 title: "Customizing Rules"
 hide_title: true
 ---
+<head>
+  <title>Customizing mSCP Rules and ODV Values | MACE</title>
+  <meta property="og:title" content="Customizing mSCP Rules and ODV Values | MACE" />
+</head>
+
 
 <div className="doc-hero">
   <h1 className="doc-hero__title">Customizing Rules</h1>

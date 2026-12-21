@@ -4,6 +4,11 @@ title: "Beta Testers"
 description: Join the MACE beta channel to test cutting-edge features before they reach stable. Your feedback shapes what ships.
 hide_title: true
 ---
+<head>
+  <title>MACE Beta Testers: Try New Features Early</title>
+  <meta property="og:title" content="MACE Beta Testers: Try New Features Early" />
+</head>
+
 
 <div className="doc-hero">
   <h1 className="doc-hero__title">Beta Testers</h1>

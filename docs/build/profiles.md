@@ -4,6 +4,11 @@ description: Build mobileconfig profiles that enforce macOS security settings th
 title: "Configuration Profiles"
 hide_title: true
 ---
+<head>
+  <title>macOS Security Configuration Profiles (mobileconfig) for MDM | MACE</title>
+  <meta property="og:title" content="macOS Security Configuration Profiles (mobileconfig) for MDM | MACE" />
+</head>
+
 
 <div className="doc-hero">
   <h1 className="doc-hero__title">Configuration Profiles</h1>

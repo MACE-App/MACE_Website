@@ -4,6 +4,11 @@ sidebar_label: Community
 description: Join the MACE community to share feedback, report bugs, suggest features, and connect with Mac admins.
 hide_title: true
 ---
+<head>
+  <title>MACE Community for Mac Admins</title>
+  <meta property="og:title" content="MACE Community for Mac Admins" />
+</head>
+
 
 <div className="community-hero">
   <img src="/img/mascots/community-wave.webp" alt="MACE mascot waving hello" className="community-hero__mascot" width="380" height="337" />

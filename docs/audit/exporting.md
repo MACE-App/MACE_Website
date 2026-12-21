@@ -4,6 +4,11 @@ description: Export audit reports in nine formats — from PDF and HTML to sprea
 title: "Exporting Reports"
 hide_title: true
 ---
+<head>
+  <title>Export macOS Compliance Audit Reports (PDF, CSV, STIG Checklist) | MACE</title>
+  <meta property="og:title" content="Export macOS Compliance Audit Reports (PDF, CSV, STIG Checklist) | MACE" />
+</head>
+
 
 <div className="doc-hero">
   <h1 className="doc-hero__title">Exporting Reports</h1>

@@ -4,6 +4,11 @@ description: Browse, search, and customize hundreds of mSCP compliance rules in 
 title: "Compliance Editor"
 hide_title: true
 ---
+<head>
+  <title>Compliance Editor: Browse &amp; Customize mSCP Rules | MACE</title>
+  <meta property="og:title" content="Compliance Editor: Browse &amp; Customize mSCP Rules | MACE" />
+</head>
+
 
 <div className="doc-hero">
   <h1 className="doc-hero__title">Compliance Editor</h1>

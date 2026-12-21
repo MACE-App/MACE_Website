@@ -4,6 +4,11 @@ description: Learn the mSCP YAML schema for custom rules including required and 
 title: "Rule Structure"
 hide_title: true
 ---
+<head>
+  <title>mSCP Custom Rule YAML Structure | MACE</title>
+  <meta property="og:title" content="mSCP Custom Rule YAML Structure | MACE" />
+</head>
+
 
 <div className="doc-hero">
   <h1 className="doc-hero__title">Rule Structure</h1>
