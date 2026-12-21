@@ -73,7 +73,7 @@ hide_title: true
   </div>
 </div>
 
-Once created, your project opens in the **Compliance Builder Hub** where you can start building your baseline. If you picked a beta branch or a fork as your Rules Source, the sheet shows a badge and a confirmation alert first. See [Beta Testers](../beta/overview#beta-os-versions-from-mscp).
+Once created, your project opens in the **Compliance Builder Hub** where you can start building your baseline. If you picked a beta branch or a fork as your Rules Source, the sheet shows a badge and a confirmation alert first. See [Beta Testers](/docs/beta/overview#beta-os-versions-from-mscp).
 
 ## What's Inside a Project
 

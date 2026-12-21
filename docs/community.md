@@ -85,7 +85,7 @@ MACE ships with **75+ logos that shuffle between the seasons** and the calendar.
   <div className="icon-callout__icon">📥</div>
   <div className="icon-callout__body">
     <strong>Feel free to use these images whenever you talk about the project. They're here for fun.</strong>
-    <p>Save the entire collection to your Mac from <a href="/docs/reference/settings#logo">Settings ▸ Appearance ▸ Download All Logos</a>, then use them however you like: slide decks, blog posts, Slack emoji, meetup talks, wiki pages.</p>
+    <p>Save the entire collection to your Mac from <a href="/docs/reference/settings/#logo">Settings ▸ Appearance ▸ Download All Logos</a>, then use them however you like: slide decks, blog posts, Slack emoji, meetup talks, wiki pages.</p>
   </div>
 </div>
 

@@ -80,7 +80,7 @@ Each rule receives one of these statuses after checking:
 </div>
 
 :::info Exempt rules
-Rules marked exempt in the Compliance Editor are still checked. Choose what to honor with the **Include Exemptions** picker in the engine sheet: **None**, **Local Exemptions** already deployed on this Mac, **Compliance Exemptions** marked in this project, or both. Honored rules keep their Pass or Fail, gain an **Exempt** badge, and drop out of the pass rate. See [Exempting Rules](../compliance-editor/overview#exempting-rules).
+Rules marked exempt in the Compliance Editor are still checked. Choose what to honor with the **Include Exemptions** picker in the engine sheet: **None**, **Local Exemptions** already deployed on this Mac, **Compliance Exemptions** marked in this project, or both. Honored rules keep their Pass or Fail, gain an **Exempt** badge, and drop out of the pass rate. See [Exempting Rules](/docs/compliance-editor/overview#exempting-rules).
 :::
 
 ## How Auditing Works
@@ -245,7 +245,7 @@ Some compliance checks need administrator access to read protected system settin
 
 <div className="explanation-box">
   <h4>Tip: Load Last Audit</h4>
-  <p>With <strong><a href="../reference/settings#audits">Save Last Audit</a></strong> enabled in Settings (off by default), MACE saves the most recent run to the project's <code>.mace</code> file. On your next audit, the Review Before Running sheet offers <strong>Load Last Audit</strong> with its date and pass/fail counts, so you can restore those results instantly instead of re-running every check.</p>
+  <p>With <strong><a href="/docs/reference/settings/#audits">Save Last Audit</a></strong> enabled in Settings (off by default), MACE saves the most recent run to the project's <code>.mace</code> file. On your next audit, the Review Before Running sheet offers <strong>Load Last Audit</strong> with its date and pass/fail counts, so you can restore those results instantly instead of re-running every check.</p>
 </div>
 
 ## Audit Engines
@@ -475,7 +475,7 @@ This information is optional and can be included in exported reports to identify
 
 <table className="icon-table">
   <tbody>
-  <tr><td>📊</td><td><strong><a href="./results">Audit Results</a></strong></td><td>Deep dive into working with results, overrides, and comments</td></tr>
-  <tr><td>📄</td><td><strong><a href="./exporting">Exporting Reports</a></strong></td><td>Live preview and export in nine formats, from PDF to DISA STIG checklists</td></tr>
+  <tr><td>📊</td><td><strong><a href="/docs/audit/results/">Audit Results</a></strong></td><td>Deep dive into working with results, overrides, and comments</td></tr>
+  <tr><td>📄</td><td><strong><a href="/docs/audit/exporting/">Exporting Reports</a></strong></td><td>Live preview and export in nine formats, from PDF to DISA STIG checklists</td></tr>
   </tbody>
 </table>

@@ -127,7 +127,7 @@ There are two ways to get on the beta channel:
         </span>
       </span>
     </div>
-    <p>Ships as <strong>Stable</strong>, so you have to opt in. See <a href="/docs/reference/settings#updates">Settings → Updates</a> for the full reference.</p>
+    <p>Ships as <strong>Stable</strong>, so you have to opt in. See <a href="/docs/reference/settings/#updates">Settings → Updates</a> for the full reference.</p>
   </div>
 </div>
 
@@ -172,7 +172,7 @@ Beta isn't just about app builds. mSCP maintains **development branches** such a
         </span>
       </span>
     </div>
-    <p>Ships as <strong>Release (main)</strong>. See <a href="/docs/reference/settings#rules">Settings → General → Rules</a> for the full reference, including how to add forks under Additional Sources.</p>
+    <p>Ships as <strong>Release (main)</strong>. See <a href="/docs/reference/settings/#rules">Settings → General → Rules</a> for the full reference, including how to add forks under Additional Sources.</p>
   </div>
 </div>
 
@@ -184,7 +184,7 @@ What to expect once a dev branch is selected:
   <tr><td>📥</td><td>The first project on a branch downloads it from GitHub. The branch is kept for offline use while <strong>Auto-Download Rules</strong> is on.</td></tr>
   <tr><td>🔀</td><td>Each project remembers its branch. To move an existing project, use <strong>Rules ▸ Switch Branch…</strong> in the Compliance Editor, then <strong>Switch &amp; Check for Updates</strong>.</td></tr>
   <tr><td>🧹</td><td>Dev branches are retired once their rules ship on <code>main</code>. When that happens, opening the project shows <strong>Branch No Longer Available</strong> and offers the switch sheet so you can move to Release.</td></tr>
-  <tr><td>⚖️</td><td>Want to see what's coming before you switch? <a href="/docs/baseline-compare/overview">Baseline Compare</a> can put a dev branch next to <code>main</code>.</td></tr>
+  <tr><td>⚖️</td><td>Want to see what's coming before you switch? <a href="/docs/baseline-compare/overview/">Baseline Compare</a> can put a dev branch next to <code>main</code>.</td></tr>
 </table>
 
 ### mSCP Needs Beta Testers Too

@@ -148,7 +148,7 @@ Control how rules with a special status are handled. The group has five sub-head
       <span className="build-option-item__icon">➖</span>
       <strong>Exempt</strong>
     </div>
-    <p>Rules marked exempt in the Compliance Editor: still audited, but not enforced. <strong>Show Exempt Indicator</strong> adds an indigo Exempt badge, <strong>Include Reasons</strong> prints the exemption reason, and <strong>Own Section</strong> groups them under "Exempt Rules". See <a href="/docs/compliance-editor/overview#exempting-rules">Exempting Rules</a>.</p>
+    <p>Rules marked exempt in the Compliance Editor: still audited, but not enforced. <strong>Show Exempt Indicator</strong> adds an indigo Exempt badge, <strong>Include Reasons</strong> prints the exemption reason, and <strong>Own Section</strong> groups them under "Exempt Rules". See <a href="/docs/compliance-editor/overview/#exempting-rules">Exempting Rules</a>.</p>
   </div>
 </div>
 

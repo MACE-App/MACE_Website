@@ -278,7 +278,7 @@ This checks rules only. It doesn't update the app itself, and it doesn't touch y
   <tr><td>📥</td><td><strong>Rules must be downloaded.</strong> Picking a source that isn't cached downloads it first. Offline with nothing cached, the hub tells you that branch hasn't been downloaded yet.</td></tr>
   <tr><td>📡</td><td><strong>Works offline</strong> with any source you've already downloaded, even if branch discovery fails.</td></tr>
   <tr><td>🍴</td><td><strong>Forks</strong> must be public and follow the mSCP 2.0 layout. Private repositories aren't supported.</td></tr>
-  <tr><td>🧪</td><td><strong>Beta OS versions</strong> come from the dev branches. Pick that branch as the source to compare against them. See <a href="/docs/beta/overview">Beta Testers</a>.</td></tr>
+  <tr><td>🧪</td><td><strong>Beta OS versions</strong> come from the dev branches. Pick that branch as the source to compare against them. See <a href="/docs/beta/overview/">Beta Testers</a>.</td></tr>
   <tr><td>🚫</td><td><strong>No cross-platform comparisons.</strong> One Platform picker applies to both sides.</td></tr>
   <tr><td>📁</td><td><strong>Moved projects</strong> drop out of the Source menu. Use <strong>Open Project…</strong> to point at the new location.</td></tr>
   <tr><td>💾</td><td><strong>Results aren't saved</strong>, only your picks. The comparison re-runs when you reopen the hub.</td></tr>
@@ -286,6 +286,6 @@ This checks rules only. It doesn't update the app itself, and it doesn't touch y
 
 ## What's Next?
 
-- **[Compliance Editor](../compliance-editor/overview)**: Once you've picked a framework, open or create a project and start customizing
-- **[Projects](../getting-started/projects)**: How projects store the framework, OS version, and rule changes that Compare reads
-- **[Settings](../reference/settings)**: Change the mSCP source, add forks under Additional Sources, and control ODV highlighting
+- **[Compliance Editor](/docs/compliance-editor/overview)**: Once you've picked a framework, open or create a project and start customizing
+- **[Projects](/docs/getting-started/projects)**: How projects store the framework, OS version, and rule changes that Compare reads
+- **[Settings](/docs/reference/settings)**: Change the mSCP source, add forks under Additional Sources, and control ODV highlighting

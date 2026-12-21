@@ -413,7 +413,7 @@ The compliance script reads an **audit preferences** domain, `org.<baseline>.aud
 The script looks for exemptions in three places, in order: user-scoped managed preferences, device managed preferences, then the local `/Library/Preferences/org.<baseline>.audit.plist`. Results are stored separately in `/Library/Preferences/<baseline>_audit.plist`.
 
 **Where exemptions come from:**
-- **The project.** Rules you mark exempt in the Compliance Editor are pre-set with their reasons in the audit preferences MACE builds. See [Exempting Rules](../compliance-editor/overview#exempting-rules).
+- **The project.** Rules you mark exempt in the Compliance Editor are pre-set with their reasons in the audit preferences MACE builds. See [Exempting Rules](/docs/compliance-editor/overview#exempting-rules).
 - **The Mac.** An admin can add one locally with `sudo ./script.sh --exempt <rule_id> "reason"`, remove it with `--unexempt`, and list them with `--exemptions`. The interactive menu has the same options.
 - **Jamf's editor.** With **Write JSON Schema instead** on, Jamf Pro admins manage exemptions from the Custom Settings UI.
 

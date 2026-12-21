@@ -81,7 +81,7 @@ The center panel shows all your rules with quick controls.
   <tr><td>↕️</td><td><strong>Sort By</strong> — Title, ID, Included, or Modified, plus STIG ID or CIS ID for those frameworks and Severity when the framework has it</td></tr>
   <tr><td>🔍</td><td><strong>Search</strong> — Matches rule title, ID, STIG or CIS ID, tags, and mobileconfig payload types</td></tr>
   <tr><td>🔽</td><td><strong>Filter</strong> — All, a specific payload type, Has Mobileconfig, Has DDM, Has Script, Has ODV, or the Exempt, Modified, Disabled, and Flagged rule states</td></tr>
-  <tr><td>➕</td><td><strong>Add</strong> — Import a <code>.yaml</code> rule from disk into the project. To write one from scratch, use the <a href="../custom-rules/overview">Rule Builder</a> on the main menu</td></tr>
+  <tr><td>➕</td><td><strong>Add</strong> — Import a <code>.yaml</code> rule from disk into the project. To write one from scratch, use the <a href="/docs/custom-rules/overview/">Rule Builder</a> on the main menu</td></tr>
   <tr><td>🏷️</td><td><strong>Framework IDs</strong> — Shows CIS or STIG IDs when applicable, and a High/Medium/Low severity badge for frameworks that define one</td></tr>
   <tr><td>⌨️</td><td><strong>Keyboard</strong> — Up and Down arrows move the selection, Space cycles the checkbox, Command-click and Shift-click multi-select</td></tr>
 </table>
@@ -191,7 +191,7 @@ The bar along the bottom of the window provides quick access to key actions, lef
   <tr><td>📄</td><td><strong>Documentation</strong> — Generate documentation using either engine</td></tr>
 </table>
 
-The menu bar adds a few more: <strong>Rules ▸ Check for Rule Updates</strong> (<code>Shift+Cmd+U</code>), <strong>Rules ▸ Switch Branch…</strong>, <strong>Rules ▸ Map Framework from SCF…</strong>, <strong>Project ▸ Open Project…</strong> and <strong>Duplicate Project…</strong>, <strong>File ▸ Make Project Git-Ready</strong>, <strong>File ▸ Main Menu</strong> (<code>Cmd+0</code>), and <strong>View ▸ Show Severity</strong>. The sync status pill in the title bar tracks whether your builds, audits, and docs are current; see <a href="../reference/settings#sync-indicator">Settings</a>.
+The menu bar adds a few more: <strong>Rules ▸ Check for Rule Updates</strong> (<code>Shift+Cmd+U</code>), <strong>Rules ▸ Switch Branch…</strong>, <strong>Rules ▸ Map Framework from SCF…</strong>, <strong>Project ▸ Open Project…</strong> and <strong>Duplicate Project…</strong>, <strong>File ▸ Make Project Git-Ready</strong>, <strong>File ▸ Main Menu</strong> (<code>Cmd+0</code>), and <strong>View ▸ Show Severity</strong>. The sync status pill in the title bar tracks whether your builds, audits, and docs are current; see <a href="/docs/reference/settings/#sync-indicator">Settings</a>.
 
 </div>
 
@@ -276,7 +276,7 @@ Mark a rule exempt once and every part of MACE honors it:
     <div className="how-step__number">5</div>
     <div className="how-step__content">
       <strong>Baseline Compare</strong>
-      <p>Compare the project against its framework and exempt rules carry an <strong>Exempt</strong> badge, alongside Removed, Modified, and Custom. See <a href="../baseline-compare/overview">Baseline Compare</a>.</p>
+      <p>Compare the project against its framework and exempt rules carry an <strong>Exempt</strong> badge, alongside Removed, Modified, and Custom. See <a href="/docs/baseline-compare/overview/">Baseline Compare</a>.</p>
     </div>
   </div>
 </div>

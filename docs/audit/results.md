@@ -427,6 +427,6 @@ Failed rules are your immediate priority. For each failed rule:
 
 <table className="icon-table">
   <tbody>
-  <tr><td>📄</td><td><strong><a href="./exporting">Exporting Reports</a></strong></td><td>Live preview and export in nine formats, from PDF to DISA STIG checklists</td></tr>
+  <tr><td>📄</td><td><strong><a href="/docs/audit/exporting/">Exporting Reports</a></strong></td><td>Live preview and export in nine formats, from PDF to DISA STIG checklists</td></tr>
   </tbody>
 </table>

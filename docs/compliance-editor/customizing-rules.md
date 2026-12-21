@@ -459,4 +459,4 @@ references:
 
 ## Creating New Rules
 
-Need to create entirely new rules that don't exist in any baseline? See [Custom Rules](../custom-rules/overview) for creating your own rules from scratch using the mSCP YAML format.
+Need to create entirely new rules that don't exist in any baseline? See [Custom Rules](/docs/custom-rules/overview) for creating your own rules from scratch using the mSCP YAML format.

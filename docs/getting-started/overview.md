@@ -35,7 +35,7 @@ hide_title: true
 
 The security rules inside MACE come straight from the **[macOS Security Compliance Project (mSCP)](https://github.com/usnistgov/macos_security)**, a publicly hosted project on GitHub maintained in collaboration with NIST and various U.S. government agencies and security teams. It takes guidance from a wide range of government and industry security standards and turns it into structured YAML: rules, baselines, and remediation scripts, all published in the open. New frameworks and revisions land regularly.
 
-By default MACE reads from the project's **`main` branch**. You can point new projects at an mSCP development branch, or a public fork, with the **Rules Source** setting (see [Beta Testers](../beta/overview#beta-os-versions-from-mscp)). It's designed around the **mSCP 2.0 unified codebase**, which is where the single OS-agnostic rule set lives, rather than the older per-release branches that each covered one version of macOS.
+By default MACE reads from the project's **`main` branch**. You can point new projects at an mSCP development branch, or a public fork, with the **Rules Source** setting (see [Beta Testers](/docs/beta/overview#beta-os-versions-from-mscp)). It's designed around the **mSCP 2.0 unified codebase**, which is where the single OS-agnostic rule set lives, rather than the older per-release branches that each covered one version of macOS.
 
 Because MACE reads that data directly, you're always working against current government-vetted guidance. MACE also maintains a built-in rule library of its own for compliance options and mappings that haven't made it into the public project yet, so you get that coverage sooner.
 
@@ -219,22 +219,22 @@ Each phase above lives in its own part of the app:
 
 <div className="pillars-container">
   <div className="pillars-row">
-    <a href="../compliance-editor/overview" className="pillar-card">
+    <a href="/docs/compliance-editor/overview/" className="pillar-card">
       <div className="pillar-card__icon">🔍</div>
       <h3>Compliance Editor</h3>
       <p>Browse and customize security rules from mSCP baselines</p>
     </a>
-    <a href="../build/overview" className="pillar-card">
+    <a href="/docs/build/overview/" className="pillar-card">
       <div className="pillar-card__icon">🔨</div>
       <h3>Build</h3>
       <p>Generate scripts, profiles, and DDM for enforcement</p>
     </a>
-    <a href="../audit/overview" className="pillar-card">
+    <a href="/docs/audit/overview/" className="pillar-card">
       <div className="pillar-card__icon">✅</div>
       <h3>Audit</h3>
       <p>Run real-time compliance checks on any Mac</p>
     </a>
-    <a href="../documentation/overview" className="pillar-card">
+    <a href="/docs/documentation/overview/" className="pillar-card">
       <div className="pillar-card__icon">📄</div>
       <h3>Documentation</h3>
       <p>Generate baseline guides and audit reports</p>
@@ -243,7 +243,7 @@ Each phase above lives in its own part of the app:
 </div>
 
 <div className="custom-rules-callout">
-  <a href="../custom-rules/overview">
+  <a href="/docs/custom-rules/overview/">
     <span className="custom-rules-callout__icon">✏️</span>
     <div className="custom-rules-callout__content">
       <strong>Need custom rules?</strong>
@@ -254,7 +254,7 @@ Each phase above lives in its own part of the app:
 </div>
 
 <div className="custom-rules-callout">
-  <a href="../baseline-compare/overview">
+  <a href="/docs/baseline-compare/overview/">
     <span className="custom-rules-callout__icon">⚖️</span>
     <div className="custom-rules-callout__content">
       <strong>Not sure which framework to pick?</strong>

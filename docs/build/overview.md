@@ -543,7 +543,7 @@ The `MACE` prefix on individual files comes from the Name or Prefix field on eac
 </div>
 
 :::tip Before you click Generate
-Generating replaces same-named files in the project's `build/` folder, which is what the **Overwrites files in build/** chip in the footer is warning about. Files from earlier runs that this build doesn't write are left in place. The **Output Drift** pill in the title bar turns orange whenever rules change after a build, and goes back to **Output Synced** once you generate again. See [Settings](../reference/settings#sync-indicator) to hide it or swap the label for per-output icons.
+Generating replaces same-named files in the project's `build/` folder, which is what the **Overwrites files in build/** chip in the footer is warning about. Files from earlier runs that this build doesn't write are left in place. The **Output Drift** pill in the title bar turns orange whenever rules change after a build, and goes back to **Output Synced** once you generate again. See [Settings](/docs/reference/settings#sync-indicator) to hide it or swap the label for per-output icons.
 :::
 
 ## MDM Export
@@ -606,6 +606,6 @@ In addition to generating files locally, the Build Hub can upload your complianc
 
 After building, you need to deploy the generated files to your Macs. See these guides for detailed instructions:
 
-- **[Scripts](./scripts)**: How audit and remediation scripts work, and how to deploy them via MDM
-- **[Configuration Profiles](./profiles)**: How profiles enforce settings, and how to deploy them via MDM
-- **[DDM Declarations](./ddm)**: How Apple's declarative management works
+- **[Scripts](/docs/build/scripts)**: How audit and remediation scripts work, and how to deploy them via MDM
+- **[Configuration Profiles](/docs/build/profiles)**: How profiles enforce settings, and how to deploy them via MDM
+- **[DDM Declarations](/docs/build/ddm)**: How Apple's declarative management works

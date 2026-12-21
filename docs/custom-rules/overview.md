@@ -64,7 +64,7 @@ hide_title: true
 
 <div className="explanation-box">
   <h4>Custom Rules vs Customizing Rules</h4>
-  <p><strong>Customizing Rules</strong> means modifying existing mSCP rules (change ODVs, edit scripts, adjust expected values). See <a href="../compliance-editor/customizing-rules">Customizing Rules</a>.</p>
+  <p><strong>Customizing Rules</strong> means modifying existing mSCP rules (change ODVs, edit scripts, adjust expected values). See <a href="/docs/compliance-editor/customizing-rules/">Customizing Rules</a>.</p>
   <p><strong>Custom Rules</strong> means creating entirely new rules that don't exist in any baseline.</p>
 </div>
 

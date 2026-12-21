@@ -132,7 +132,7 @@ The controls on this page work. Flip a switch and the orange **Restore Default**
         </span>
       </span>
     </div>
-    <p>Where new projects get their rules. <strong>Release</strong> is the published rule set on mSCP's <code>main</code> branch. <strong>Beta</strong> entries are mSCP development branches such as <code>dev_27</code> that preview upcoming OS releases and rule changes. The menu lists every branch with mSCP 2.0 content, plus any forks you add below. Use <strong>Refresh branches</strong> to ask GitHub for the current list; otherwise it refreshes every six hours. See <a href="/docs/beta/overview">Beta Testers</a> for what to expect from a dev branch.</p>
+    <p>Where new projects get their rules. <strong>Release</strong> is the published rule set on mSCP's <code>main</code> branch. <strong>Beta</strong> entries are mSCP development branches such as <code>dev_27</code> that preview upcoming OS releases and rule changes. The menu lists every branch with mSCP 2.0 content, plus any forks you add below. Use <strong>Refresh branches</strong> to ask GitHub for the current list; otherwise it refreshes every six hours. See <a href="/docs/beta/overview/">Beta Testers</a> for what to expect from a dev branch.</p>
   </div>
   <div className="build-option-item">
     <div className="build-option-item__header">
@@ -271,7 +271,7 @@ The controls on this page work. Flip a switch and the orange **Restore Default**
         <button type="button" className="build-option-item__button">Download</button>
       </span>
     </div>
-    <p>Enjoying the logos as much as we do? Click <strong>Download</strong>, choose where to put them, and the entire collection is saved to your Mac. Use them however you like when you talk about MACE. See <a href="/docs/community#share-the-project"><strong>Share the Project</strong></a> for the whole set.</p>
+    <p>Enjoying the logos as much as we do? Click <strong>Download</strong>, choose where to put them, and the entire collection is saved to your Mac. Use them however you like when you talk about MACE. See <a href="/docs/community/#share-the-project"><strong>Share the Project</strong></a> for the whole set.</p>
   </div>
 </div>
 
@@ -419,7 +419,7 @@ MACE installs small privileged helpers for the tasks that need elevated rights. 
         </span>
       </span>
     </div>
-    <p>Choose which updates you receive. <strong>Stable</strong> is production ready and offers stable releases only, while <strong>Beta</strong> gives you early access to both beta and stable releases. Changing the channel runs an update check as soon as you close Settings. Read <a href="/docs/beta/overview">Beta Testers</a> before you switch.</p>
+    <p>Choose which updates you receive. <strong>Stable</strong> is production ready and offers stable releases only, while <strong>Beta</strong> gives you early access to both beta and stable releases. Changing the channel runs an update check as soon as you close Settings. Read <a href="/docs/beta/overview/">Beta Testers</a> before you switch.</p>
   </div>
 </div>
 
