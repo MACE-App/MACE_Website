@@ -17,6 +17,9 @@ const config = {
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
     v4: true, // Improve compatibility with the upcoming Docusaurus v4
+    // v4 defaults to the eager Git reader, which finds no dates for the sitemap's
+    // site-relative file paths, leaving <lastmod> out. The per-file reader handles them.
+    experimental_vcs: 'default-v1',
   },
 
   // Set the production url of your site here

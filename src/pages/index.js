@@ -519,7 +519,9 @@ function SampleOutputs() {
                   <Link
                     key={link.label}
                     className={styles.sampleLink}
-                    href={link.href}
+                    // pathname:// marks a static file, so Docusaurus doesn't append the
+                    // trailing slash it adds to page links (which would 404 the file).
+                    href={`pathname://${link.href}`}
                     target="_blank"
                     rel="noopener noreferrer">
                     {link.label}
