@@ -187,8 +187,8 @@ const config = {
         {name: 'twitter:creator', content: '@cocopuff2u'},
       ],
       announcementBar: {
-        id: 'release-v1.2.4-beta-v1.3.0.-beta.4', // set by update-version.yml
-        content: '🎉 MACE is here! Latest release: <a href="https://github.com/MACE-App/MACE/releases/latest">v1.2.4</a> · Latest beta: <a href="https://github.com/MACE-App/MACE/releases/tag/v1.3.0.-beta.4">v1.3.0.-beta.4</a>',
+        id: 'release-v1.2.4-beta-v.1.3.0-beta.5', // set by update-version.yml
+        content: '🎉 MACE is here! Latest release: <a href="https://github.com/MACE-App/MACE/releases/latest">v1.2.4</a> · Latest beta: <a href="https://github.com/MACE-App/MACE/releases/tag/v.1.3.0-beta.5">v.1.3.0-beta.5</a>',
         // Light-mode colour. components.css sets the bar's colours for both themes
         // (a darker blue in dark mode), so change it there too.
         backgroundColor: '#007AFF',
