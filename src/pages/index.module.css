@@ -310,17 +310,32 @@
   transform: scaleX(1);
 }
 
-/* Terminal Animation Icon */
+/* Feature card animations. Each one is a 260x124 stage that shrinks with a
+   narrow card. Colours that differ by theme are custom properties set on the
+   stage, so the dark rules only swap values and never fight the state classes. */
+
+/* 1. Terminal: a command is typed out, then struck through as the matching
+   MACE switch flips on. */
 .terminalIcon {
+  --terminal-ink: #1d1d1f;
+  --terminal-prompt: #28a745;
+  --terminal-cursor: #007AFF;
+  --terminal-row: rgba(0, 0, 0, 0.04);
+  --terminal-row-border: rgba(0, 0, 0, 0.08);
+  --terminal-switch-off: #d1d1d6;
   width: 260px;
-  height: 120px;
+  max-width: 100%;
+  height: 124px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
   border-radius: 10px;
   background: #ffffff;
   overflow: hidden;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
   transition: all 0.4s ease;
   border: 1px solid #e0e0e0;
+  text-align: left;
 }
 
 .featureCard:hover .terminalIcon {
@@ -328,7 +343,7 @@
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
 }
 
-.terminalIcon .terminalHeader {
+.terminalHeader {
   display: flex;
   gap: 6px;
   padding: 8px 12px;
@@ -336,35 +351,64 @@
   border-bottom: 1px solid #e0e0e0;
 }
 
-.terminalIcon .terminalDot {
+.terminalDot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
 }
 
-.terminalIcon .terminalBody {
+.terminalBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  color: var(--terminal-ink);
+  animation: terminalBodyIn 0.3s ease both;
+  transition: opacity 0.3s ease;
+}
+
+.terminalBodyLeaving {
+  opacity: 0;
+}
+
+@keyframes terminalBodyIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.terminalLine {
   display: flex;
   align-items: center;
-  padding: 12px 14px;
   font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
-  font-size: 13px;
-  color: #1d1d1f;
+  font-size: 12px;
+  line-height: 18px;
   white-space: nowrap;
   overflow: hidden;
+  transition: opacity 0.35s ease;
+}
+
+.terminalLineDone {
+  opacity: 0.45;
+}
+
+.terminalLineDone .terminalText {
+  text-decoration: line-through;
+}
+
+.terminalLineDone .terminalCursor {
+  visibility: hidden;
 }
 
 .terminalPrompt {
-  color: #28a745;
+  color: var(--terminal-prompt);
   margin-right: 8px;
   flex-shrink: 0;
 }
 
-.terminalText {
-  color: #1d1d1f;
-}
-
 .terminalCursor {
-  color: #007AFF;
+  color: var(--terminal-cursor);
   animation: cursorBlink 1s step-end infinite;
   flex-shrink: 0;
 }
@@ -374,8 +418,77 @@
   51%, 100% { opacity: 0; }
 }
 
-/* Dark mode terminal */
+.terminalRule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--terminal-row);
+  border: 1px solid var(--terminal-row-border);
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+.terminalRuleOn {
+  background: rgba(48, 209, 88, 0.14);
+  border-color: rgba(48, 209, 88, 0.4);
+}
+
+.terminalRuleLabel {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.5;
+  transition: opacity 0.35s ease;
+}
+
+.terminalRuleOn .terminalRuleLabel {
+  opacity: 1;
+}
+
+.terminalSwitch {
+  flex-shrink: 0;
+  position: relative;
+  width: 34px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--terminal-switch-off);
+  transition: background 0.3s ease;
+}
+
+.terminalSwitch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  /* Slight overshoot, like the real switch settling */
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.terminalRuleOn .terminalSwitch {
+  background: #30D158;
+}
+
+.terminalRuleOn .terminalSwitch::after {
+  transform: translateX(14px);
+}
+
 [data-theme='dark'] .terminalIcon {
+  --terminal-ink: #E5E5E7;
+  --terminal-prompt: #30D158;
+  --terminal-cursor: #5AC8FA;
+  --terminal-row: rgba(255, 255, 255, 0.06);
+  --terminal-row-border: rgba(255, 255, 255, 0.1);
+  --terminal-switch-off: #48484A;
   background: #1E1E1E;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
   border-color: #3A3A3A;
@@ -385,81 +498,128 @@
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
 }
 
-[data-theme='dark'] .terminalIcon .terminalHeader {
+[data-theme='dark'] .terminalHeader {
   background: #3A3A3A;
   border-bottom-color: #4A4A4A;
 }
 
-[data-theme='dark'] .terminalIcon .terminalBody {
-  color: #E5E5E7;
-}
-
-[data-theme='dark'] .terminalPrompt {
-  color: #30D158;
-}
-
-[data-theme='dark'] .terminalText {
-  color: #E5E5E7;
-}
-
-[data-theme='dark'] .terminalCursor {
-  color: #5AC8FA;
-}
-
-/* Workflow Animation Icon */
+/* 2. Workflow: the pipeline fills in step by step. Finished steps stay lit,
+   the connectors fill behind the active step, and the label swaps in below. */
 .workflowIcon {
+  --workflow-idle: var(--ifm-color-emphasis-200);
+  --workflow-idle-icon: var(--ifm-color-emphasis-600);
+  --workflow-glow: 40%;
   width: 260px;
-  height: 120px;
+  max-width: 100%;
+  height: 124px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 14px;
 }
 
 .workflowRow {
   display: flex;
-  gap: 8px;
   align-items: center;
+  justify-content: center;
+  width: 100%;
 }
 
 .workflowStep {
-  width: 38px;
-  height: 38px;
+  position: relative;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 10px;
-  background: var(--ifm-color-emphasis-200);
+  background: var(--workflow-idle);
   transition: all 0.4s ease;
-  opacity: 0.4;
+  opacity: 0.5;
   transform: scale(0.9);
 }
 
 .workflowStep svg {
-  width: 20px;
-  height: 20px;
-  color: var(--ifm-color-emphasis-600);
-  transition: all 0.4s ease;
+  width: 19px;
+  height: 19px;
+  color: var(--workflow-idle-icon);
+  transition: color 0.4s ease;
 }
 
+.workflowStepDone,
 .workflowStepActive {
-  opacity: 1;
-  transform: scale(1);
   background: linear-gradient(
     135deg,
     var(--step-from, var(--ifm-color-primary)) 0%,
     var(--step-to, var(--ifm-color-primary-dark)) 100%
   );
-  box-shadow: 0 4px 15px color-mix(in srgb, var(--step-from, #0066CC) 40%, transparent);
 }
 
+.workflowStepDone svg,
 .workflowStepActive svg {
   color: white;
 }
 
+.workflowStepDone {
+  opacity: 0.7;
+  transform: scale(0.94);
+}
+
+.workflowStepActive {
+  opacity: 1;
+  transform: scale(1.1);
+  box-shadow: 0 4px 15px color-mix(in srgb, var(--step-from, #0066CC) var(--workflow-glow), transparent);
+}
+
+/* Ring that pulses out from the step being worked on */
+.workflowStepActive::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 13px;
+  border: 2px solid var(--step-to, var(--ifm-color-primary));
+  animation: workflowRing 1.5s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes workflowRing {
+  0% { opacity: 0.7; transform: scale(0.88); }
+  70%, 100% { opacity: 0; transform: scale(1.22); }
+}
+
+.workflowLink {
+  position: relative;
+  flex: 1 1 14px;
+  min-width: 6px;
+  max-width: 14px;
+  height: 3px;
+  margin: 0 2px;
+  border-radius: 2px;
+  background: var(--workflow-idle);
+  overflow: hidden;
+}
+
+.workflowLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--step-to, var(--ifm-color-primary));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s ease;
+}
+
+.workflowLinkDone::after {
+  transform: scaleX(1);
+}
+
 .workflowLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 13px;
   font-weight: 600;
   color: var(--ifm-color-primary);
@@ -471,27 +631,25 @@
   padding: 6px 14px;
   background: var(--ifm-color-emphasis-100);
   border-radius: 20px;
-  transition: all 0.3s ease;
+  animation: workflowLabelIn 0.35s ease both;
 }
 
-[data-theme='dark'] .workflowStep {
-  background: rgba(255, 255, 255, 0.1);
+@keyframes workflowLabelIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
 }
 
-[data-theme='dark'] .workflowStep svg {
-  color: rgba(255, 255, 255, 0.5);
+.workflowCount {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  opacity: 0.6;
 }
 
-/* The gradient must be restated here: [data-theme] .workflowStep outranks the
-   single-class .workflowStepActive, so without this the active tile falls back
-   to the flat inactive background and only its glow shows */
-[data-theme='dark'] .workflowStepActive {
-  background: linear-gradient(
-    135deg,
-    var(--step-from, #0A84FF) 0%,
-    var(--step-to, #5AC8FA) 100%
-  );
-  box-shadow: 0 4px 18px color-mix(in srgb, var(--step-from, #0A84FF) 55%, transparent);
+[data-theme='dark'] .workflowIcon {
+  --workflow-idle: rgba(255, 255, 255, 0.1);
+  --workflow-idle-icon: rgba(255, 255, 255, 0.5);
+  --workflow-glow: 55%;
 }
 
 /* No pill behind the label in dark mode - the tinted box reads as a stray
@@ -501,21 +659,32 @@
   color: #5AC8FA;
 }
 
-/* Export Animation Icon */
+/* 3. Export: the built file sends each format down a wire to an MDM, which
+   ticks itself off when it lands. */
 .exportIcon {
-  width: 140px;
-  height: 120px;
+  --export-accent: var(--ifm-color-primary);
+  --export-idle: var(--ifm-color-emphasis-100);
+  --export-idle-border: var(--ifm-color-emphasis-300);
+  --export-idle-ink: var(--ifm-color-emphasis-600);
+  --export-done: rgba(48, 209, 88, 0.14);
+  --export-done-border: rgba(48, 209, 88, 0.5);
+  /* What the folded corner is cut out with: must match .featureCard */
+  --export-card: var(--ifm-background-surface-color);
+  width: 260px;
+  max-width: 100%;
+  height: 124px;
   margin: 0 auto;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
 }
 
 .exportFile {
-  width: 130px;
-  height: 80px;
+  /* The file and the wires give way first in a narrow card, so the MDM
+     names stay readable */
+  flex: 0 1 90px;
+  min-width: 80px;
+  height: 96px;
   background: linear-gradient(145deg, #ffffff 0%, #f0f0f0 100%);
   border-radius: 8px;
   position: relative;
@@ -554,15 +723,15 @@
   right: 0;
   width: 20px;
   height: 20px;
-  background: var(--ifm-background-color);
+  background: var(--export-card);
   clip-path: polygon(100% 0, 0 0, 100% 100%);
 }
 
 .exportFileLines {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin-bottom: 8px;
+  gap: 5px;
+  margin-bottom: 10px;
 }
 
 .exportFileLine {
@@ -572,56 +741,183 @@
 }
 
 .exportFileLine:nth-child(1) { width: 50px; }
-.exportFileLine:nth-child(2) { width: 40px; }
+.exportFileLine:nth-child(2) { width: 38px; }
 .exportFileLine:nth-child(3) { width: 45px; }
 
 .exportFormat {
   font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
-  font-size: 11px;
+  font-size: 8.5px;
   font-weight: 700;
+  line-height: 1;
   color: white;
-  padding: 5px 12px;
+  padding: 5px 6px;
   background: linear-gradient(135deg, var(--ifm-color-primary) 0%, var(--ifm-color-primary-dark) 100%);
   border-radius: 4px;
-  transition: all 0.3s ease;
   box-shadow: 0 2px 8px rgba(0, 102, 204, 0.3);
+  animation: exportFormatIn 0.35s ease both;
 }
 
-.exportFormatAnimating {
-  opacity: 0;
-  transform: scale(0.8);
+@keyframes exportFormatIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: none; }
 }
 
-.exportCheckmarks {
+.exportWires {
+  flex: 0 1 44px;
+  min-width: 28px;
+  height: 96px;
+  overflow: visible;
+}
+
+.exportWire,
+.exportPulse {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.exportWire {
+  stroke: var(--export-idle-border);
+  stroke-width: 1.5;
+  transition: stroke 0.3s ease;
+}
+
+.exportWireDone {
+  stroke: var(--export-done-border);
+}
+
+/* A short dash that runs the length of the wire. pathLength="100" on the
+   element makes these numbers percentages of the path. */
+.exportPulse {
+  stroke: var(--export-accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 22 110;
+  stroke-dashoffset: 26;
+  animation: exportPulse 0.75s cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+
+@keyframes exportPulse {
+  from { stroke-dashoffset: 26; }
+  to { stroke-dashoffset: -104; }
+}
+
+.exportTargets {
+  /* Fixed, and wide enough for "Workspace ONE", so the layout holds still
+     when the names change between rounds */
+  flex: 0 0 122px;
+  height: 96px;
   display: flex;
-  gap: 8px;
+  flex-direction: column;
+  gap: 9px;
+  animation: exportFormatIn 0.3s ease both;
 }
 
-.exportCheck {
-  width: 20px;
-  height: 20px;
+.exportChip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  min-width: 0;
+  padding: 0 7px;
+  border-radius: 13px;
+  border: 1px solid var(--export-idle-border);
+  background: var(--export-idle);
+  color: var(--export-idle-ink);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: left;
+}
+
+.exportChipName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.exportChipDot {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
-  color: white;
-  background: #30D158;
   border-radius: 50%;
-  animation: checkPop 2s ease-in-out infinite;
-  box-shadow: 0 2px 8px rgba(48, 209, 88, 0.4);
+  border: 1.5px solid var(--ifm-color-emphasis-400);
 }
 
-.exportCheck:nth-child(2) {
-  animation-delay: 0.2s;
+.exportChipDot svg {
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
 }
 
-.exportCheck:nth-child(3) {
-  animation-delay: 0.4s;
+.exportChipDone {
+  border-color: var(--export-done-border);
+  background: var(--export-done);
+  color: var(--ifm-font-color-base);
 }
 
-@keyframes checkPop {
-  0%, 100% { transform: scale(1); opacity: 0.5; }
-  50% { transform: scale(1.15); opacity: 1; }
+.exportChipDone .exportChipDot {
+  background: #30D158;
+  border-color: #30D158;
+}
+
+.exportChipDone .exportChipDot svg {
+  opacity: 1;
+}
+
+/* The chip being sent to: outlined while the dash is on the wire, then it
+   lands on the same look as .exportChipDone, so the hand-over is seamless. */
+.exportChipActive {
+  animation: exportChipArrive 1.3s ease both;
+}
+
+.exportChipActive .exportChipDot {
+  animation: exportDotArrive 1.3s ease both;
+}
+
+.exportChipActive .exportChipDot svg {
+  animation: exportCheckArrive 1.3s ease both;
+}
+
+@keyframes exportChipArrive {
+  0%, 52% {
+    border-color: var(--export-accent);
+    background: var(--export-idle);
+    color: var(--export-idle-ink);
+    transform: scale(1);
+  }
+  64% { transform: scale(1.06); }
+  76%, 100% {
+    border-color: var(--export-done-border);
+    background: var(--export-done);
+    color: var(--ifm-font-color-base);
+    transform: scale(1);
+  }
+}
+
+@keyframes exportDotArrive {
+  0%, 52% { background: transparent; border-color: var(--ifm-color-emphasis-400); }
+  64%, 100% { background: #30D158; border-color: #30D158; }
+}
+
+@keyframes exportCheckArrive {
+  0%, 56% { opacity: 0; }
+  70%, 100% { opacity: 1; }
+}
+
+[data-theme='dark'] .exportIcon {
+  --export-accent: #5AC8FA;
+  --export-idle: rgba(255, 255, 255, 0.06);
+  --export-idle-border: rgba(255, 255, 255, 0.16);
+  --export-idle-ink: rgba(255, 255, 255, 0.6);
+  /* The dark card is translucent, so layer its tint over the page colour */
+  --export-card: linear-gradient(rgba(28, 28, 30, 0.8), rgba(28, 28, 30, 0.8)), var(--ifm-background-color);
 }
 
 [data-theme='dark'] .exportFile {
@@ -645,6 +941,22 @@
   box-shadow:
     0 8px 25px rgba(0, 0, 0, 0.4),
     0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* The components stop their timers and show a finished frame when motion is
+   reduced; this drops the entrance and looping effects that would still play. */
+@media (prefers-reduced-motion: reduce) {
+  .terminalBody,
+  .terminalCursor,
+  .workflowLabel,
+  .exportFormat,
+  .exportTargets {
+    animation: none;
+  }
+
+  .workflowStepActive::after {
+    display: none;
+  }
 }
 
 .featureIconWrapper {

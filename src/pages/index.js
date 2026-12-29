@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import {useState, useEffect, useRef} from 'react';
+import {Fragment, useState, useEffect} from 'react';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {useColorMode} from '@docusaurus/theme-common';
@@ -10,53 +10,88 @@ import styles from './index.module.css';
 import siteStats from '@site/src/data/stats.json';
 import {LOGO_OPTIONS} from '@site/src/components/SettingsDemo/logoOptions';
 
-function TerminalAnimation() {
-  const commands = [
-    'sudo defaults write...',
-    'security set-key...',
-    'profiles install -path...',
-  ];
-  const [text, setText] = useState('');
-  const [cmdIndex, setCmdIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
+// The feature-card animations run on timers. With motion reduced they stop the
+// timers and render one finished frame instead.
+function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
-    const cmd = commands[cmdIndex];
-    let timeout;
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReduced(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
 
-    if (!isDeleting) {
-      if (text.length < cmd.length) {
-        timeout = setTimeout(() => {
-          setText(cmd.slice(0, text.length + 1));
-        }, 80);
-      } else {
-        timeout = setTimeout(() => setIsDeleting(true), 1500);
-      }
+  return reduced;
+}
+
+// A Terminal command and the MACE rule that replaces it. Commands stay under
+// 30 characters so they fit the window on one line.
+const TERMINAL_SCENES = [
+  {command: 'sudo fdesetup enable', setting: 'Enforce FileVault'},
+  {command: 'sudo spctl --global-enable', setting: 'Enable Gatekeeper'},
+  {command: 'sudo pmset -a womp 0', setting: 'Disable Wake for Network'},
+];
+
+// Types a command, then strikes it out as the matching switch flips on.
+function TerminalAnimation() {
+  const reduced = usePrefersReducedMotion();
+  const [scene, setScene] = useState(0);
+  const [typed, setTyped] = useState(0);
+  // typing -> done (switch on, command struck out) -> leaving (fade to next)
+  const [phase, setPhase] = useState('typing');
+  const {command, setting} = TERMINAL_SCENES[scene];
+
+  useEffect(() => {
+    if (reduced) return undefined;
+    let delay;
+    let next;
+
+    if (phase === 'typing' && typed < command.length) {
+      delay = 55;
+      next = () => setTyped(typed + 1);
+    } else if (phase === 'typing') {
+      delay = 450;
+      next = () => setPhase('done');
+    } else if (phase === 'done') {
+      delay = 1900;
+      next = () => setPhase('leaving');
     } else {
-      if (text.length > 0) {
-        timeout = setTimeout(() => {
-          setText(text.slice(0, -1));
-        }, 40);
-      } else {
-        setIsDeleting(false);
-        setCmdIndex((cmdIndex + 1) % commands.length);
-      }
+      delay = 320;
+      next = () => {
+        setScene((scene + 1) % TERMINAL_SCENES.length);
+        setTyped(0);
+        setPhase('typing');
+      };
     }
 
+    const timeout = setTimeout(next, delay);
     return () => clearTimeout(timeout);
-  }, [text, isDeleting, cmdIndex]);
+  }, [reduced, scene, typed, phase, command.length]);
+
+  const done = reduced || phase !== 'typing';
 
   return (
-    <div className={styles.terminalIcon}>
+    <div className={styles.terminalIcon} aria-hidden="true">
       <div className={styles.terminalHeader}>
         <span className={styles.terminalDot} style={{background: '#FF5F56'}}></span>
         <span className={styles.terminalDot} style={{background: '#FFBD2E'}}></span>
         <span className={styles.terminalDot} style={{background: '#27CA40'}}></span>
       </div>
-      <div className={styles.terminalBody}>
-        <span className={styles.terminalPrompt}>$</span>
-        <span className={styles.terminalText}>{text}</span>
-        <span className={styles.terminalCursor}>|</span>
+      {/* Keyed by scene so each one starts fresh, with the switch already off */}
+      <div
+        key={scene}
+        className={clsx(styles.terminalBody, !reduced && phase === 'leaving' && styles.terminalBodyLeaving)}>
+        <div className={clsx(styles.terminalLine, done && styles.terminalLineDone)}>
+          <span className={styles.terminalPrompt}>$</span>
+          <span className={styles.terminalText}>{reduced ? command : command.slice(0, typed)}</span>
+          <span className={styles.terminalCursor}>|</span>
+        </div>
+        <div className={clsx(styles.terminalRule, done && styles.terminalRuleOn)}>
+          <span className={styles.terminalRuleLabel}>{setting}</span>
+          <span className={styles.terminalSwitch}></span>
+        </div>
       </div>
     </div>
   );
@@ -136,54 +171,90 @@ function WorkflowAnimation() {
       label: 'Guides & docs'
     },
   ];
+  const reduced = usePrefersReducedMotion();
   const [activeStep, setActiveStep] = useState(0);
 
   useEffect(() => {
+    if (reduced) return undefined;
     const interval = setInterval(() => {
       setActiveStep((prev) => (prev + 1) % steps.length);
     }, 1500);
     return () => clearInterval(interval);
-  }, []);
+  }, [reduced]);
+
+  // With motion off, show the finished pipeline rather than a frozen first step.
+  const current = reduced ? steps.length - 1 : activeStep;
 
   return (
-    <div className={styles.workflowIcon}>
+    <div className={styles.workflowIcon} aria-hidden="true">
       <div className={styles.workflowRow}>
         {steps.map((step, idx) => (
-          <div
-            key={idx}
-            className={`${styles.workflowStep} ${idx === activeStep ? styles.workflowStepActive : ''}`}
-            style={{
-              '--step-from': stepColors[idx][0],
-              '--step-to': stepColors[idx][1],
-            }}
-          >
-            {step.icon}
-          </div>
+          <Fragment key={idx}>
+            {/* The connector into a step fills once the pipeline reaches it, in the
+                colour the previous step's gradient ends on. */}
+            {idx > 0 && (
+              <span
+                className={clsx(styles.workflowLink, idx <= current && styles.workflowLinkDone)}
+                style={{'--step-to': stepColors[idx][0]}}
+              />
+            )}
+            <div
+              className={clsx(
+                styles.workflowStep,
+                idx < current && styles.workflowStepDone,
+                idx === current && styles.workflowStepActive,
+              )}
+              style={{
+                '--step-from': stepColors[idx][0],
+                '--step-to': stepColors[idx][1],
+              }}
+            >
+              {step.icon}
+            </div>
+          </Fragment>
         ))}
       </div>
-      <div className={styles.workflowLabel}>{steps[activeStep].label}</div>
+      {/* Keyed so each label plays its entrance */}
+      <div key={current} className={styles.workflowLabel}>
+        <span className={styles.workflowCount}>
+          {current + 1}/{steps.length}
+        </span>
+        {steps[current].label}
+      </div>
     </div>
   );
 }
 
+const EXPORT_FORMATS = ['.mobileconfig', '.plist', '.json', 'DDM'];
+// Two rounds of three, in the order the card's text names them.
+const EXPORT_TARGETS = [
+  ['Jamf Pro', 'Workspace ONE', 'Intune'],
+  ['Iru', 'Fleet', 'Addigy'],
+];
+// One wire per target row, from the file's edge to the centre of each chip.
+const EXPORT_WIRES = ['M0 48 C22 48 22 13 44 13', 'M0 48 H44', 'M0 48 C22 48 22 83 44 83'];
+const EXPORT_TICK_MS = 1300; // matches the 1.3s chip keyframes in index.module.css
+
+// The built file sends a format down a wire to each MDM in turn, which ticks
+// itself off as it lands.
 function ExportAnimation() {
-  const formats = ['.mobileconfig', '.plist', '.json', 'DDM'];
-  const [formatIndex, setFormatIndex] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
+  const reduced = usePrefersReducedMotion();
+  const [tick, setTick] = useState(0);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setIsAnimating(true);
-      setTimeout(() => {
-        setFormatIndex((prev) => (prev + 1) % formats.length);
-        setIsAnimating(false);
-      }, 300);
-    }, 2000);
+    if (reduced) return undefined;
+    const interval = setInterval(() => setTick((t) => t + 1), EXPORT_TICK_MS);
     return () => clearInterval(interval);
-  }, []);
+  }, [reduced]);
+
+  // Each round is four ticks: one send per target, then a beat with all three delivered.
+  const round = reduced ? 0 : Math.floor(tick / 4);
+  const slot = reduced ? 3 : tick % 4;
+  const targets = EXPORT_TARGETS[round % EXPORT_TARGETS.length];
+  const format = EXPORT_FORMATS[(round * 3 + Math.min(slot, 2)) % EXPORT_FORMATS.length];
 
   return (
-    <div className={styles.exportIcon}>
+    <div className={styles.exportIcon} aria-hidden="true">
       <div className={styles.exportFile}>
         <div className={styles.exportFileCorner}></div>
         <div className={styles.exportFileLines}>
@@ -191,14 +262,34 @@ function ExportAnimation() {
           <div className={styles.exportFileLine}></div>
           <div className={styles.exportFileLine}></div>
         </div>
-        <div className={`${styles.exportFormat} ${isAnimating ? styles.exportFormatAnimating : ''}`}>
-          {formats[formatIndex]}
+        <div key={format} className={styles.exportFormat}>
+          {format}
         </div>
       </div>
-      <div className={styles.exportCheckmarks}>
-        <span className={styles.exportCheck}>✓</span>
-        <span className={styles.exportCheck}>✓</span>
-        <span className={styles.exportCheck}>✓</span>
+      <svg className={styles.exportWires} viewBox="0 0 44 96" preserveAspectRatio="none">
+        {EXPORT_WIRES.map((d, idx) => (
+          <path key={d} d={d} className={clsx(styles.exportWire, idx < slot && styles.exportWireDone)} />
+        ))}
+        {/* Keyed by tick so the dash restarts for every send */}
+        {slot < 3 && <path key={tick} d={EXPORT_WIRES[slot]} pathLength="100" className={styles.exportPulse} />}
+      </svg>
+      <div key={round} className={styles.exportTargets}>
+        {targets.map((name, idx) => (
+          <div
+            key={name}
+            className={clsx(
+              styles.exportChip,
+              idx < slot && styles.exportChipDone,
+              idx === slot && styles.exportChipActive,
+            )}>
+            <span className={styles.exportChipDot}>
+              <svg viewBox="0 0 12 12">
+                <path d="M3 6.2l2 2 4-4.4" />
+              </svg>
+            </span>
+            <span className={styles.exportChipName}>{name}</span>
+          </div>
+        ))}
       </div>
     </div>
   );
