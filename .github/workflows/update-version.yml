@@ -24,13 +24,25 @@ jobs:
           set -euo pipefail
           TMP=$(mktemp)
 
-          # Every published release, newest first, with GitHub's rendered HTML for the release notes.
+          # Every published release, highest version first, with GitHub's rendered HTML for the release notes.
+          # Sorted by version, not publish date: re-tagging or re-publishing an older release resets its
+          # publish date, which once ranked betas 2-5 above beta.6. A stable release outranks its own
+          # pre-releases (v1.3.0 > v1.3.0-beta.6), and stray punctuation in a tag (v.1.3.0-beta.5,
+          # v1.3.0.-beta.4) is ignored. Publish date only breaks ties; tags with no version sort last.
           gh api --paginate --slurp 'repos/MACE-App/MACE/releases?per_page=100' \
             -H 'Accept: application/vnd.github.html+json' \
-            | jq '[add[] | select(.draft | not)] | sort_by(.published_at) | reverse' > "$TMP"
+            | jq '
+                def vkey:
+                  ([.tag_name | capture("(?<a>[0-9]+)\\.(?<b>[0-9]+)\\.(?<c>[0-9]+)[.-]*(?<pre>.*)$")][0]) as $v
+                  | if $v == null then [-1]
+                    else [($v.a | tonumber), ($v.b | tonumber), ($v.c | tonumber),
+                          (if $v.pre == "" then 1 else 0 end),
+                          ($v.pre | ascii_downcase | split(".") | map(tonumber? // .))]
+                    end;
+                [add[] | select(.draft | not)] | sort_by(vkey, .published_at) | reverse' > "$TMP"
 
-          # Newest stable release, plus the newest pre-release only if it is newer than that stable.
-          # Compared by publish date, since beta tags are not strictly semver (e.g. v1.3.0.-beta.4).
+          # Highest stable release, plus the highest pre-release only if its version is ahead of that
+          # stable. Once v1.3.0 ships, v1.3.0-beta.6 sits below it and the beta is no longer shown.
           STABLE=$(jq -r '[.[] | select(.prerelease | not)] | first | .tag_name // empty' "$TMP")
           BETA=$(jq -r 'first | select(.prerelease) | .tag_name // empty' "$TMP")
 
