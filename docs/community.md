@@ -107,27 +107,10 @@ These are purely for fun. My goal was never to offend anyone; it was to make sur
     </div>
   </div>
   <div className="developer-profile__body">
-    <p>
-      Hey! I'm the solo developer behind MACE, and also known for the{' '}
-      <a href="https://github.com/cocopuff2u/mofa">MOFA project</a>.
-    </p>
-    <p>
-      MACE started as something I wanted for myself. The Jamf Compliance Editor deserves the
-      credit for getting here first, and it's a great tool, but it wasn't cutting it for the way
-      I work. I wanted to customize more. I wanted it to be simple to use. I wanted it to feel
-      welcoming and creative instead of like a chore. So I built my own.
-    </p>
-    <p>
-      It's built with the Mac admin in mind, and with mSCP, which I'm a part of. The goal was an
-      app that works hand in hand with the project rather than alongside it: when mSCP changes,
-      MACE can adopt it quickly instead of leaving you waiting.
-    </p>
-    <p>
-      I know MACE is doing well when I see the stars go up, when it gets mentioned on some site,
-      and when people tell me it works. I want the community to be what feeds its ideas, and so
-      far it has. Most of what's in here started as your ideas. I just put them together.
-      Don't be a stranger!
-    </p>
+    <p>Hey! I'm the solo developer behind MACE, and also known for the <a href="https://github.com/cocopuff2u/mofa">MOFA project</a>.</p>
+    <p>MACE started as something I wanted for myself. The Jamf Compliance Editor deserves the credit for getting here first, and it's a great tool, but it wasn't cutting it for the way I work. I wanted to customize more. I wanted it to be simple to use. I wanted it to feel welcoming and creative instead of like a chore. So I built my own.</p>
+    <p>It's built with the Mac admin in mind, and with mSCP, which I'm a part of. The goal was an app that works hand in hand with the project rather than alongside it: when mSCP changes, MACE can adopt it quickly instead of leaving you waiting.</p>
+    <p>I know MACE is doing well when I see the stars go up, when it gets mentioned on some site, and when people tell me it works. I want the community to be what feeds its ideas, and so far it has. Most of what's in here started as your ideas. I just put them together. Don't be a stranger!</p>
     <div className="developer-profile__links">
       <a href="https://codykeats.com" className="developer-link">Website</a>
       <a href="https://github.com/cocopuff2u" className="developer-link">GitHub</a>

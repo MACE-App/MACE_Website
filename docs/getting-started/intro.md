@@ -15,56 +15,15 @@ description: MACE is a native macOS app for managing security compliance baselin
 
 Built in Swift and SwiftUI, it's a native macOS app that lets you create, customize, audit, and export compliance configurations **without touching the command line**.
 
-## Built by a Mac Admin, for Mac Admins
+import MscpFlow from '@site/src/components/MscpFlow';
 
-<img src="/img/mascots/mac-admin-builder.webp" alt="" class="intro-mascot intro-mascot--left" width="440" height="440" loading="lazy" />
+<MscpFlow />
 
-MACE started from a simple frustration. As a Mac admin using mSCP day-to-day, the project was incredible, but the workflow wasn't. Bouncing between terminal windows, editing YAML files by hand, and running Python scripts just to see what changed got old fast.
+With mSCP on its own, you set up a container or your own Python, run the scripts, and deploy the built files by hand. MACE does all of that from one app with nothing to set up, using [either engine](#two-engines), then audits a Mac to confirm what you deployed took effect.
 
-I wanted something I could actually *see*. Browse the rules, change a setting without looking up the syntax, hit build. Something I could hand to a newer admin without walking them through Git first.
-
-[Jamf Compliance Editor](https://trusted.jamf.com/docs/establishing-compliance-baselines#jamf-compliance-editor) got me part of the way there, and credit where it's due, it showed that a GUI on top of mSCP was the right idea. [WOMBAT](https://community.omnissa.com/forums/topic/70338-introducing-wombat-workspace-one-macos-baselines-authoring-tool/) does the same on the Workspace ONE side. Both make sense for what they are, but each one is built around a single MDM, so if you're not a Jamf or Workspace ONE shop it's a rougher fit. And both still had the bones and not the meat I was after. Every time I wanted to change how something got built, I either hit a wall or ended up editing the files by hand anyway.
-
-There was another side to it too. I'm on the mSCP project team, so I see who the project reaches and who it doesn't. People hit a wall getting mSCP set up, or got stuck once it came time to run the scripts. Plenty of them had no coding background and still had compliance to answer for. They gave up before they ever found out mSCP already had what they needed, and the project never heard a word from any of them. An app they can actually open changes that. More users, feedback going straight back to the project, and mSCP running on fleets that would have passed on it.
-
-**So I built my own, with the Mac admin in mind the whole way through.**
-
-<div class="themed-image">
-  <img src="/img/screenshots/main-menu-light.webp" alt="MACE Main Menu" class="img-light" />
-  <img src="/img/screenshots/main-menu-dark.webp" alt="MACE Main Menu" class="img-dark" />
-</div>
-
-## Who It's For
-
-Three groups kept coming up:
-
-- **The ones who don't code.** They have a mandate, a fleet, and a deadline. What they don't have is the Python, Ruby, Git, and terminal background the project assumes.
-- **The ones who need more than the current tools give them.** They know exactly what they want out of their build, and the existing apps stop short of it.
-- **The ones already running mSCP who want it simpler.** No trouble with it at all. They just want to get there faster, without the setup and the scripts every time.
-
-I built it for all three.
-
-## MACE and mSCP
-
-The [macOS Security Compliance Project](https://github.com/usnistgov/macos_security) is the gold standard for Apple security baselines. It's built in collaboration with federal government Mac admins and security teams who came together to make something better, and Apple documents it in their own [platform certifications guide](https://support.apple.com/guide/certifications/macos-security-compliance-project-apc322685bb2/web).
-
-Every rule, framework, and piece of compliance logic in MACE comes straight from mSCP. **The expertise stays with the experts.**
-
-MACE is the front end. It takes what mSCP already does well and puts a real interface on it, so an admin can get to a working baseline without learning a toolchain first.
-
-That split is the point. mSCP keeps doing what it does best, which is more rules, more frameworks, more baselines. MACE brings more people to it.
-
-<div class="mscp-callout">
-  <img src="/img/engine-mscp.webp" alt="macOS Security Compliance Project logo" class="mscp-callout__logo" />
-  <div class="mscp-callout__body">
-    <strong class="mscp-callout__title">macOS Security Compliance Project</strong>
-    <span class="mscp-callout__desc">A collaboration between NIST, NASA, DISA, and LANL. Every rule in MACE starts here.</span>
-    <span class="mscp-callout__links">
-      <a href="https://github.com/usnistgov/macos_security">GitHub</a>
-      <a href="https://pages.nist.gov/macos_security/">Project Site</a>
-      <a href="https://support.apple.com/guide/certifications/macos-security-compliance-project-apc322685bb2/web">Apple Documentation</a>
-    </span>
-  </div>
+<div class="intro-cta-top">
+  <a href="https://github.com/MACE-App/MACE/releases/latest" class="button button--primary button--lg">Download MACE</a>
+  <span class="intro-cta-top__note">Free. Runs on macOS 14 (Sonoma) or later, Apple Silicon or Intel.</span>
 </div>
 
 ## What MACE Does
@@ -78,11 +37,11 @@ From there, MACE handles the entire compliance workflow:
   <tr><td>🔍</td><td><strong>Browse</strong> 800+ rules across every supported macOS, iOS, and visionOS release, organized by section</td></tr>
   <tr><td>✏️</td><td><strong>Customize</strong> your baseline and rules, or create new rules from scratch</td></tr>
   <tr><td>⚖️</td><td><strong>Compare</strong> any two baselines side by side: frameworks, OS releases, mSCP sources, or your own projects</td></tr>
-  <tr><td>🔨</td><td><strong>Build</strong> deployment-ready scripts and configuration profiles</td></tr>
+  <tr><td>🔨</td><td><strong>Build</strong> deployment-ready scripts, configuration profiles, and DDM declarations</td></tr>
+  <tr><td>🚀</td><td><strong>Deploy</strong> straight to your MDM, with the list of supported MDMs still growing</td></tr>
   <tr><td>✅</td><td><strong>Audit</strong> devices with real-time compliance checks</td></tr>
   <tr><td>📄</td><td><strong>Export</strong> audit results, reports, and documentation in multiple formats, with control over what goes in them</td></tr>
   <tr><td>🎨</td><td><strong>Brand</strong> your documentation with your own logo and colors to fit your organization</td></tr>
-  <tr><td>🚀</td><td><strong>Deploy</strong> straight to your MDM, with the list of supported MDMs still growing</td></tr>
 </table>
 
 <div class="themed-image themed-image--wide">
@@ -92,7 +51,7 @@ From there, MACE handles the entire compliance workflow:
 
 ## Two Engines
 
-Building, auditing, documenting — whichever one you're doing, you pick how it runs. Keep it the way mSCP has always done it, or take it further with the MACE engine.
+Building, auditing, documenting — whichever one you're doing, you pick how it runs. Keep it the way mSCP has always done it, or take it further with the M.A.C.E. engine.
 
 <div class="engine-comparison">
   <div class="engine-card">
@@ -125,13 +84,62 @@ Building, auditing, documenting — whichever one you're doing, you pick how it 
 
 Same project, same rules, same customizations. Two different ways to output the data, and **you decide which one**. Switch between them whenever you want, and nothing in your project changes.
 
-That's the whole idea. Some admins want mSCP exactly as it ships and nothing more. Others want to push it further than the scripts ever let them, with extra output options and exports that drop straight into your MDM, with the list of supported MDMs still growing. Neither one is the wrong answer, so MACE doesn't pick for you.
+That's the whole idea. Some admins want mSCP exactly as it ships and nothing more. Others want to push it further than the scripts ever let them, with extra output options and exports that drop straight into your MDM. Neither one is the wrong answer, so MACE doesn't pick for you.
+
+## Built by a Mac Admin, for Mac Admins
+
+<img src="/img/mascots/mac-admin-builder.webp" alt="" class="intro-mascot intro-mascot--left" width="440" height="440" loading="lazy" />
+
+MACE started from a simple frustration. As a Mac admin using mSCP day-to-day, the project was incredible, but the workflow wasn't. Bouncing between terminal windows, editing YAML files by hand, and running Python scripts just to see what changed got old fast.
+
+I wanted something I could actually *see*. Browse the rules, change a setting without looking up the syntax, hit build. Something I could hand to a newer admin without walking them through Git first.
+
+[Jamf Compliance Editor](https://trusted.jamf.com/docs/establishing-compliance-baselines#jamf-compliance-editor) got me part of the way there, and credit where it's due, it showed that a GUI on top of mSCP was the right idea. [WOMBAT](https://community.omnissa.com/forums/topic/70338-introducing-wombat-workspace-one-macos-baselines-authoring-tool/) does the same on the Workspace ONE side. Both make sense for what they are, but each one is built around a single MDM, so if you're not a Jamf or Workspace ONE shop it's a rougher fit. And both still had the bones and not the meat I was after. Every time I wanted to change how something got built, I either hit a wall or ended up editing the files by hand anyway.
+
+There was another side to it too. I'm on the mSCP project team, so I see who the project reaches and who it doesn't. People hit a wall getting mSCP set up, or got stuck once it came time to run the scripts. Plenty of them had no coding background and still had compliance to answer for. They gave up before they ever found out mSCP already had what they needed, and the project never heard a word from any of them. An app they can actually open changes that. More users, feedback going straight back to the project, and mSCP running on fleets that would have passed on it.
+
+**So I built my own, with the Mac admin in mind the whole way through.**
+
+<div class="themed-image">
+  <img src="/img/screenshots/main-menu-light.webp" alt="MACE Main Menu" class="img-light" />
+  <img src="/img/screenshots/main-menu-dark.webp" alt="MACE Main Menu" class="img-dark" />
+</div>
+
+## Who It's For
+
+Four groups kept coming up:
+
+- **The ones who don't code.** They have a mandate, a fleet, and a deadline. What they don't have is the Python, Git, and terminal background the project assumes.
+- **The ones who can code but just need it done.** They could set up mSCP themselves. They'd rather have the output quickly, without sorting out a container or Python requirements first.
+- **The ones who need more than the current tools give them.** They know exactly what they want out of their build, and the existing apps stop short of it.
+- **The ones already running mSCP who want it simpler.** No trouble with it at all. They just want to get there faster, without the setup and the scripts every time.
+
+I built it for all four.
+
+## MACE and mSCP
+
+Every rule, framework, and piece of compliance logic in MACE comes straight from the [macOS Security Compliance Project](https://github.com/usnistgov/macos_security), the gold standard for Apple security baselines. **The expertise stays with the experts.**
+
+That split is the point. mSCP keeps doing what it does best, which is more rules, more frameworks, more baselines. MACE brings more people to it.
+
+<div class="mscp-callout">
+  <img src="/img/engine-mscp.webp" alt="macOS Security Compliance Project logo" class="mscp-callout__logo" />
+  <div class="mscp-callout__body">
+    <strong class="mscp-callout__title">macOS Security Compliance Project</strong>
+    <span class="mscp-callout__desc">The source, the project site, and Apple's own documentation.</span>
+    <span class="mscp-callout__links">
+      <a href="https://github.com/usnistgov/macos_security">GitHub</a>
+      <a href="https://pages.nist.gov/macos_security/">Project Site</a>
+      <a href="https://support.apple.com/guide/certifications/macos-security-compliance-project-apc322685bb2/web">Apple Documentation</a>
+    </span>
+  </div>
+</div>
 
 ## Tell Me What You Need
 
 <img src="/img/mascots/community-wave.webp" alt="" class="intro-mascot" width="440" height="440" loading="lazy" />
 
-The best part is there's no company behind this. I'm a Mac admin building a tool for other Mac admins, trying to do my job with something that actually works for me.
+The best part is there's no company making a profit behind this. Just a Mac admin building a tool for other Mac admins, trying to do my own job with something that actually works for me and for you.
 
 Which means I'm you. I use MACE for exactly what it was built for, on my own fleet. When something in the app is annoying, I'm running into it too.
 
