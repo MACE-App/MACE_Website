@@ -149,6 +149,17 @@ brew upgrade --cask mace
 brew uninstall --cask mace
 ```
 
+## Take the Tour
+
+New to mSCP or MACE? The first time MACE opens on a Mac, a small **New to M.A.C.E.?** bubble offers a guided tour. Take it, or skip it with Not Now, Esc, or a click anywhere else, and it won't appear again. The tour is always available from **Help › Take the Tour**.
+
+<table className="icon-table">
+  <tr><td>🗺️</td><td><strong>Eight chapters</strong> — Main Menu, Creating a Project, Compliance Builder, Build, Audit, Documentation, Compare Baselines, and Rule Builder. The tour opens on a trail map where each chapter is a stop, so you can take the whole trail or jump straight to the part you need</td></tr>
+  <tr><td>🔦</td><td><strong>Step by step</strong> — Each step highlights the part of the screen it's talking about, with a short card explaining what it does and why it matters. Use the arrow keys to move, Esc to close, and click any stop on a card's progress trail to jump to that step</td></tr>
+  <tr><td>✅</td><td><strong>Remembers your progress</strong> — Finished chapters get a checkmark on the trail map, and Resume picks up where you left off. Reset Progress clears both</td></tr>
+  <tr><td>🧪</td><td><strong>Safe to explore</strong> — The tour runs in a sample macOS CIS Level 2 project, the Audit chapter shows sample results so nothing runs on your Mac, and Compare Baselines walks through CIS Level 2 vs Level 1 without changing your saved picks. If you have your own project open, it's saved and reopened when the tour ends</td></tr>
+</table>
+
 ## Automatic Updating
 
 MACE keeps itself up to date. As long as the Mac can reach GitHub, it checks for a newer version on its own, no matter how you installed it.

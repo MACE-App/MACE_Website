@@ -215,6 +215,20 @@ The export preview sidebar holds everything you can configure — toggle options
   </div>
   <div className="option-card">
     <div className="option-card__header">
+      <span className="option-card__icon">🖌️</span>
+      <strong>Report Design</strong>
+    </div>
+    <p>The report <strong>Style</strong> for PDF and HTML (11 to choose from), the Primary and Secondary brand colors, and a cover Pattern with a Strength slider on the styles that use one. See <a href="#report-design">Report Design</a>.</p>
+  </div>
+  <div className="option-card">
+    <div className="option-card__header">
+      <span className="option-card__icon">💧</span>
+      <strong>Watermark</strong>
+    </div>
+    <p>Text (up to three lines) or an uploaded image, with Show On, Position, Opacity, Size, Diagonal, and Tint With Brand Color. See <a href="#watermark">Watermark</a>.</p>
+  </div>
+  <div className="option-card">
+    <div className="option-card__header">
       <span className="option-card__icon">🧾</span>
       <strong>Audit Info</strong>
     </div>
@@ -266,8 +280,56 @@ The export preview sidebar holds everything you can configure — toggle options
 
 <div className="explanation-box">
   <h4>Some Options Are Contextual</h4>
-  <p>Some options only make sense for certain formats: Format Options are split by PDF, HTML, and XLSX, and PDF is always paginated. The CIS ID and STIG ID switches are always offered but only have something to show on those frameworks. The exemption controls read "Exemptions (None)" when the audit has no exempt results.</p>
+  <p>Some options only make sense for certain formats: Format Options are split by PDF, HTML, and XLSX, and PDF is always paginated. The CIS ID and STIG ID switches are always offered but only have something to show on those frameworks. The exemption controls read "Exemptions (None)" when the audit has no exempt results. <strong>Reset to Defaults</strong> also resets the report style, brand colors, pattern, and watermark.</p>
 </div>
+
+## Report Design
+
+The Report Design section sets the look of the PDF and HTML exports. Pick one of 11 styles. Classic, Cover Page, and Banner keep the standard summary; the others replace the first page with their own layout.
+
+<table className="icon-table">
+  <tbody>
+  <tr><td>📄</td><td><strong>Classic</strong></td><td>The standard report in your brand color</td></tr>
+  <tr><td>📔</td><td><strong>Cover Page</strong></td><td>Patterned cover page with the pass rate, then the summary</td></tr>
+  <tr><td>🎗️</td><td><strong>Banner</strong></td><td>Patterned header band and patterned section headers</td></tr>
+  <tr><td>📊</td><td><strong>Scorecard</strong></td><td>Big pass rate and a bar for every section</td></tr>
+  <tr><td>🏛️</td><td><strong>Findings Memo</strong></td><td>Government findings report with a summary table and a sign-off block</td></tr>
+  <tr><td>🧮</td><td><strong>Dashboard</strong></td><td>Result tiles and a color-coded section heatmap</td></tr>
+  <tr><td>☑️</td><td><strong>STIG Checklist</strong></td><td>STIG Viewer terms: Open, Not a Finding, Not Reviewed</td></tr>
+  <tr><td>📜</td><td><strong>Certificate</strong></td><td>Framed certificate of audit with sign-off lines</td></tr>
+  <tr><td>⬛</td><td><strong>Minimal</strong></td><td>Black and gray only. Saves ink when printed</td></tr>
+  <tr><td>📑</td><td><strong>Sidebar</strong></td><td>Patterned side column with the result and device</td></tr>
+  <tr><td>📈</td><td><strong>Trend</strong></td><td>Compares this audit with the previous one</td></tr>
+  </tbody>
+</table>
+
+<table className="icon-table">
+  <tbody>
+  <tr><td>🎨</td><td><strong>Brand colors</strong></td><td>A Primary color with preset swatches and a hex field, and a Secondary color that is Auto (derived from Primary) or Custom. They're separate from the Documentation Builder's branding, so audits and documentation can each have their own look. Light colors such as gold are darkened when used as text on white pages, and lightened in dark mode, so headings stay readable</td></tr>
+  <tr><td>🧩</td><td><strong>Pattern and Strength</strong></td><td>Cover Page, Banner, and Sidebar use the same cover patterns as the <a href="/docs/documentation/options#cover-design">Documentation Builder</a>, for the cover and the result section headers. Strength tones the pattern down toward the plain color</td></tr>
+  <tr><td>✍️</td><td><strong>Sign-off lines</strong></td><td>On Findings Memo and Certificate, the PDF sign-off lines follow the Signature setting. Every style's pass-rate chart follows the Pass Rate setting</td></tr>
+  </tbody>
+</table>
+
+<div className="explanation-box">
+  <h4>How the Trend Style Gets Its History</h4>
+  <p>Trend shows the change in pass rate since the previous run, a chart of recent audits, and which rules are now passing or now failing. It compares runs of the same framework and OS version within the project. MACE records every completed audit and keeps the last 12 per project to support it. The comparison starts with the first audit you run after updating to a version that has Report Design.</p>
+</div>
+
+## Watermark
+
+Stamp a watermark on PDF and HTML reports, for labels such as DRAFT or an organization mark. It's drawn on top of each page, so the report's boxes and tables can't hide it.
+
+<table className="icon-table">
+  <tbody>
+  <tr><td>🔤</td><td><strong>Text or image</strong></td><td>Up to three lines of text, or an uploaded PNG, JPG, or SVG</td></tr>
+  <tr><td>📄</td><td><strong>Show On</strong></td><td>Every page, All but first, or First page</td></tr>
+  <tr><td>📍</td><td><strong>Position</strong></td><td>Center, Corner stamp, or Tiled across the page</td></tr>
+  <tr><td>🎚️</td><td><strong>Opacity and Size</strong></td><td>Sliders for how faint and how large it is</td></tr>
+  <tr><td>📐</td><td><strong>Diagonal</strong></td><td>Tilt the watermark across the page</td></tr>
+  <tr><td>🖌️</td><td><strong>Tint With Brand Color</strong></td><td>Color the watermark with the report's brand color</td></tr>
+  </tbody>
+</table>
 
 ## PDF Export
 
@@ -275,6 +337,7 @@ The PDF export creates a professional compliance report suitable for auditors an
 
 <table className="icon-table">
   <tbody>
+  <tr><td>🖌️</td><td><strong>Report Style</strong></td><td>One of 11 layouts, with your brand colors and an optional watermark. See <a href="#report-design">Report Design</a></td></tr>
   <tr><td>🎨</td><td><strong>Header</strong></td><td>Logo, report title, author, organization, date</td></tr>
   <tr><td>📊</td><td><strong>Summary Statistics</strong></td><td>Total rules, pass/fail counts, pass rate percentage</td></tr>
   <tr><td>🍩</td><td><strong>Pass Rate Chart</strong></td><td>Donut by default, or Pie, Bar, or Gauge</td></tr>
@@ -302,6 +365,7 @@ The HTML export creates an interactive web report that can be opened in any brow
   <tr><td>🚦</td><td><strong>Status Color Coding</strong></td><td>Visual pass/fail indicators</td></tr>
   <tr><td>🧭</td><td><strong>Section Navigation</strong></td><td>Jump to specific sections</td></tr>
   <tr><td>🍩</td><td><strong>Pass Rate Chart</strong></td><td>SVG donut, pie, bar, or gauge</td></tr>
+  <tr><td>🖌️</td><td><strong>Report Style</strong></td><td>The same 11 styles, brand colors, patterns, and watermark as the PDF</td></tr>
   </tbody>
 </table>
 

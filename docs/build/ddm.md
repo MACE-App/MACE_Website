@@ -238,13 +238,20 @@ Each folder contains JSON files that show the exact settings and values for each
 ## Deploying DDM
 
 <div className="explanation-box explanation-box--warning">
-  <h4>Most MDMs Still Need GUI Configuration</h4>
-  <p>Few MDMs accept declaration JSON files for direct import today, so for most of them the files MACE generates serve as a <strong>reference</strong> showing the exact values to enter in the MDM's own DDM section.</p>
-  <p>The exception is <strong>Fleet</strong>. MACE's Fleet upload sends the declarations itself, and a rule delivered by DDM is dropped from the profiles and script fixes in that same export so nothing doubles up. The Fleet GitOps kit includes them too.</p>
+  <h4>Some MDMs Still Need GUI Configuration</h4>
+  <p>Not every MDM accepts declaration JSON files for direct import, so for those the files MACE generates serve as a <strong>reference</strong> showing the exact values to enter in the MDM's own DDM section.</p>
+  <p>Four of MACE's MDM uploads deliver DDM for you, and a rule delivered by DDM is left out of the profiles and script fixes in that same upload so nothing doubles up:</p>
+  <ul>
+    <li><strong>Fleet</strong> sends the declarations itself, and the Fleet GitOps kit includes them too.</li>
+    <li><strong>Jamf Pro</strong> takes them as a <strong>Blueprint</strong> of Custom Declarations when you sign in with Jamf Integrations. Blueprints are created as drafts, scoped to an empty MACE Staging group or a device group you pick.</li>
+    <li><strong>Microsoft Intune</strong> takes the rules your tenant's Settings Catalog has a matching setting for, as DDM policies. The rest keep their profile or script form.</li>
+    <li><strong>Scalefusion</strong> takes them as Advanced Configurations, one per declaration, published to a Device Profile.</li>
+  </ul>
+  <p>File based declarations (SSH, sudo, and PAM) need their config file zips hosted somewhere. Fleet and Scalefusion deliver them once <strong>File Based Rules</strong> is on with an Assets URL; on Jamf Pro those rules stay in the compliance script.</p>
 </div>
 
 :::info DDM coverage note
-Most rules with a DDM form also have a profile payload or script fix, so they're enforced either way. A few are DDM only. The build results and every MDM review screen list those rules and flag them as not enforced until the declarations reach the Mac.
+Most rules with a DDM form also have a profile payload or script fix, so they're enforced either way. A few are DDM only, including rules that carry a profile entry for one macOS version but no top-level one, which MACE treats as DDM only the same way mSCP does. Build warnings and the **DDM Declarations** section sit at the top of the Local Build results and every MDM review screen, and the Local Build completion banner turns orange and names the count when rules only work through DDM.
 :::
 
 ## What Happens on the Mac
@@ -293,14 +300,14 @@ DDM is supported by major MDM solutions. Each MDM has its own interface for conf
     <span className="mdm-compat-item__icon">🟢</span>
     <div className="mdm-compat-item__details">
       <strong>Jamf Pro</strong>
-      <span>DDM configuration in Devices → Declarative Device Management</span>
+      <span>DDM through Blueprints. MACE uploads them with Jamf Integrations</span>
     </div>
   </div>
   <div className="mdm-compat-item">
     <span className="mdm-compat-item__icon">🔵</span>
     <div className="mdm-compat-item__details">
       <strong>Microsoft Intune</strong>
-      <span>DDM via Settings catalog for supported settings</span>
+      <span>DDM via Settings catalog for supported settings. MACE uploads the matches</span>
     </div>
   </div>
   <div className="mdm-compat-item">
@@ -328,7 +335,14 @@ DDM is supported by major MDM solutions. Each MDM has its own interface for conf
     <span className="mdm-compat-item__icon">🔴</span>
     <div className="mdm-compat-item__details">
       <strong>Fleet</strong>
-      <span>DDM for OS updates and supported declarations</span>
+      <span>DDM for OS updates and supported declarations. MACE uploads them</span>
+    </div>
+  </div>
+  <div className="mdm-compat-item">
+    <span className="mdm-compat-item__icon">🟩</span>
+    <div className="mdm-compat-item__details">
+      <strong>Scalefusion</strong>
+      <span>DDM declarations published to a Device Profile. MACE uploads them</span>
     </div>
   </div>
 </div>

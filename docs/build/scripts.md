@@ -196,6 +196,7 @@ fi
 - **Jamf Pro:** `jamf_<baseline>_extension_attribute.sh` with `<result>…</result>` output: `Compliant`, `No Scan Data`, or the failed rule IDs
 - **Intune, Workspace ONE, Addigy:** one plain-text line such as `Non-Compliant (3) - Failed Rules: a,b,c`. Workspace ONE gets both a sensor (`ws1_…`) and a custom attribute (`ws1ca_…`); Intune also gets a compliance discovery script and rules JSON for custom compliance
 - **Iru:** `iru_…` custom attribute
+- **Scalefusion:** `scalefusion_<baseline>_custom_property.sh`, which reports through a bound custom property
 - **Fleet:** `fleet_<baseline>_policies.sql`, osquery policies to paste into Fleet
 
 A README in the folder walks through the setup for each. The scripts only report; the compliance script has to be running on the Mac for them to have data.
@@ -342,6 +343,7 @@ Scripts work with any MDM that supports running shell scripts on macOS:
   <tr><td>⚫</td><td><strong>Workspace ONE</strong></td><td>Use Scripts feature. Configure trigger and assignment.</td></tr>
   <tr><td>🟤</td><td><strong>Addigy</strong></td><td>Use a Custom Software item or script policy to run on a schedule or once.</td></tr>
   <tr><td>🔴</td><td><strong>Fleet</strong></td><td>Use Scripts to run shell scripts on enrolled Macs, on demand or via policy automation.</td></tr>
+  <tr><td>🟩</td><td><strong>Scalefusion</strong></td><td>Use Scripts (macOS) and publish the script to a Device Profile on a daily schedule.</td></tr>
 </table>
 
 ## What Happens on the Mac

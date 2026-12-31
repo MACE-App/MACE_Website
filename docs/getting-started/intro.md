@@ -160,4 +160,4 @@ Check out the [Community page](../community.md) for more info and every way to r
   </div>
 </div>
 
-Want the full rundown first? The [Installation guide](installation.md) covers the download, Homebrew, Installomator, and how updates work.
+Want the full rundown first? The [Installation guide](installation.md) covers the download, Homebrew, Installomator, and how updates work. Once it's open, **Help › Take the Tour** [walks you through the whole app](installation.md#take-the-tour) in a sample project.

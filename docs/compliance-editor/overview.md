@@ -64,7 +64,7 @@ The left sidebar gives you quick access to project info and rule sections.
   <tr><td>🔢</td><td><strong>Version</strong> — The OS version for this baseline</td></tr>
   <tr><td>👤</td><td><strong>Documentation Author</strong> — Benchmark name, author(s), organization, and logo for docs. Click it to open Author Docs</td></tr>
   <tr><td>📁</td><td><strong>File Path</strong> — Where your project is saved, with Copy path and Open in Finder buttons</td></tr>
-  <tr><td>📂</td><td><strong>Sections</strong> — Jump to rules by category (Authentication, Auditing, etc.). A Custom section appears once you add custom rules. Right-click a section for bulk actions</td></tr>
+  <tr><td>📂</td><td><strong>Sections</strong> — Jump to rules by category (Authentication, Auditing, etc.). Each section shows how many enabled rules it holds, with the total next to All Rules. The count follows what you enable, disable, add, or delete; Show All, search, and the Filter menu don't change it. A Custom section appears once you add custom rules. Right-click a section for bulk actions</td></tr>
 </table>
 
 </div>
@@ -83,7 +83,7 @@ The center panel shows all your rules with quick controls.
   <tr><td>🔽</td><td><strong>Filter</strong> — All, a specific payload type, Has Mobileconfig, Has DDM, Has Script, Has ODV, or the Exempt, Modified, Disabled, and Flagged rule states</td></tr>
   <tr><td>➕</td><td><strong>Add</strong> — Import a <code>.yaml</code> rule from disk into the project. To write one from scratch, use the <a href="/docs/custom-rules/overview/">Rule Builder</a> on the main menu</td></tr>
   <tr><td>🏷️</td><td><strong>Framework IDs</strong> — Shows CIS or STIG IDs when applicable, and a High/Medium/Low severity badge for frameworks that define one</td></tr>
-  <tr><td>⌨️</td><td><strong>Keyboard</strong> — Up and Down arrows move the selection, Space cycles the checkbox, Command-click and Shift-click multi-select</td></tr>
+  <tr><td>⌨️</td><td><strong>Keyboard</strong> — Up and Down arrows move the selection, Space cycles the checkbox, Command-click and Shift-click multi-select. See <a href="#keyboard-shortcuts">Keyboard Shortcuts</a> for the rest</td></tr>
 </table>
 
 #### Rule Status Indicators
@@ -161,6 +161,8 @@ The right panel, titled <strong>Rule Values</strong>, shows everything about the
 
 <table className="icon-table">
   <tr><td>🔍</td><td><strong>Search details</strong> — Highlights matches in every field of the rule</td></tr>
+  <tr><td>✨</td><td><strong>Formatted text</strong> — Discussion, Check Additional Info, and Fix Additional Info show their mSCP formatting instead of raw AsciiDoc: tables as bordered cards, NOTE, IMPORTANT, WARNING, TIP, and CAUTION as colored callouts, source listings as code blocks, and links you can click. It's display only. Editing shows the original AsciiDoc, and saving writes it back unchanged</td></tr>
+  <tr><td>🗒️</td><td><strong>Check Additional Info</strong> — Shown under Check, and editable, when a rule's check carries notes for a person. Those notes are never run as a command</td></tr>
   <tr><td>📋</td><td><strong>Copy</strong> — Each field has a copy button; the ODV, mobileconfig, and Raw YAML views have their own</td></tr>
   <tr><td>📂</td><td><strong>Show Rule in Finder</strong> — In the ⋯ menu. A modified rule offers both the modified and original files</td></tr>
   <tr><td>🌐</td><td><strong>View on GitHub</strong> — Opens the rule on mSCP's main branch. Hidden for custom rules</td></tr>
@@ -181,7 +183,7 @@ The bar along the bottom of the window provides quick access to key actions, lef
 <table className="icon-table">
   <tr><td>📋</td><td><strong>Change Build</strong> — Switch the platform version or compliance framework. Switching framework resets which rules are included and clears the benchmark name; modified rule values stay</td></tr>
   <tr><td>👤</td><td><strong>Author Docs</strong> — Set the benchmark name, organization, author(s), and logo for documentation</td></tr>
-  <tr><td>🔢</td><td><strong>Rule count</strong> — "X Compliance Rules, Y included, Z Supported Rules"</td></tr>
+  <tr><td>🔢</td><td><strong>Rule count</strong> — "X Compliance Rules, Y included, Z Supported Rules". While a section, a search, or a filter is narrowing the list it reads "Showing 37 of 158 rules · Clear" instead, and <strong>Clear</strong> resets all three in one click</td></tr>
   <tr><td>👁️</td><td><strong>Show All</strong> — Include rules not in your baseline but available for this version. Custom rules are always shown</td></tr>
   <tr><td>🚫</td><td><strong>Hide Disabled</strong> — Hide rules that are in the baseline but disabled</td></tr>
   <tr><td>⚠️</td><td><strong>Hide Severity</strong> — Hide the severity badges. Only shown for frameworks that have severities</td></tr>
@@ -194,6 +196,27 @@ The bar along the bottom of the window provides quick access to key actions, lef
 The menu bar adds a few more: <strong>Rules ▸ Check for Rule Updates</strong> (<code>Shift+Cmd+U</code>), <strong>Rules ▸ Switch Branch…</strong>, <strong>Rules ▸ Map Framework from SCF…</strong>, <strong>Project ▸ Open Project…</strong> and <strong>Duplicate Project…</strong>, <strong>File ▸ Make Project Git-Ready</strong>, <strong>File ▸ Main Menu</strong> (<code>Cmd+0</code>), and <strong>View ▸ Show Severity</strong>. The sync status pill in the title bar tracks whether your builds, audits, and docs are current; see <a href="/docs/reference/settings/#sync-indicator">Settings</a>.
 
 </div>
+
+### Keyboard Shortcuts
+
+The most common editor actions have shortcuts. Each one is listed in the menu bar next to its command and in the tooltip of the matching control, and the three view toggles show a checkmark while they're on. They work while the editor window is in front; a sheet or another hub window keeps its own keys.
+
+<table className="icon-table">
+  <tr><td><code>⌘F</code></td><td><strong>Search Rules</strong> — Jump to the rules search. Rules menu</td></tr>
+  <tr><td><code>⌥⌘F</code></td><td><strong>Search in Selected Rule</strong> — Jump to the search inside the detail panel. Rules menu</td></tr>
+  <tr><td><code>⌘I</code></td><td><strong>Import Rule…</strong> — Import a <code>.yaml</code> rule from disk. Rules menu</td></tr>
+  <tr><td><code>⌘L</code></td><td><strong>Flag Selected Rule for Review</strong> — Flag or unflag the selected rule. Rules menu</td></tr>
+  <tr><td><code>⇧⌘A</code></td><td><strong>Show All Rules</strong> — Toggle Show All. Rules menu</td></tr>
+  <tr><td><code>⇧⌘H</code></td><td><strong>Hide Disabled Rules</strong> — Toggle Hide Disabled. Rules menu</td></tr>
+  <tr><td><code>⇧⌘I</code></td><td><strong>Show Rule IDs</strong> — Switch the list between Title and ID. Rules menu</td></tr>
+  <tr><td><code>⇧⌘U</code></td><td><strong>Check for Rule Updates</strong> — Rules menu</td></tr>
+  <tr><td><code>⌘B</code></td><td><strong>Build…</strong> — Open Build. Project menu</td></tr>
+  <tr><td><code>⌘R</code></td><td><strong>Audit…</strong> — Open Audit. Project menu, macOS projects only</td></tr>
+  <tr><td><code>⌘D</code></td><td><strong>Documentation…</strong> — Open Documentation. Project menu</td></tr>
+  <tr><td><code>⇧⌘O</code></td><td><strong>Open Project…</strong> — Project menu</td></tr>
+  <tr><td><code>⇧⌘D</code></td><td><strong>Duplicate Project…</strong> — Project menu</td></tr>
+  <tr><td><code>⌘0</code></td><td><strong>Main Menu</strong> — File menu</td></tr>
+</table>
 
 ## Features
 

@@ -234,6 +234,8 @@ EOS
 
 Customize the check logic for your environment or edge cases.
 
+Some rules carry notes for a person under `check.additional_info` instead of, or alongside, a command. MACE shows them as **Check Additional Info** under Check, where you can edit them, and never runs them as a command. A rule with an empty check, or a check with no expected result, is left out of the compliance script the same way mSCP leaves it out, and the build warns about any rule that has a check but no expected result.
+
 </div>
 
 <div className="script-section script-section--result">
@@ -310,6 +312,8 @@ mobileconfig_info:
 ```
 
 Changes affect the generated `.mobileconfig` files.
+
+MACE resolves profile payloads the same way mSCP does. A rule has a profile only when it carries a top-level `mobileconfig_info`, and a macOS version's own entry replaces it for that version. A rule with only a per-version entry and no top-level one doesn't get a profile; it ships as a DDM declaration. When several rules set the same dictionary key, the last rule's value is used.
 
 </div>
 

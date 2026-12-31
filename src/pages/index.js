@@ -469,7 +469,7 @@ function FeaturesSection() {
     {
       icon: <ExportAnimation />,
       title: 'MDM-Ready Exports',
-      desc: 'Deploy straight to Jamf Pro, Workspace ONE, Intune, Iru, Fleet, Addigy, and more, or build mobileconfig, plist, DDM, and signed profiles locally for any MDM.',
+      desc: 'Deploy straight to Jamf Pro, Workspace ONE, Intune, Iru, Fleet, Addigy, Scalefusion, and more, or build mobileconfig, plist, DDM, and signed profiles locally for any MDM.',
       customIcon: true,
     },
   ];

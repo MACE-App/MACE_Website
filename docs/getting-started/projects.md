@@ -184,18 +184,32 @@ When you create a project, MACE sets up a folder structure that keeps everything
 
 Instead of starting from scratch, you can create a project from an existing source with **Import & Create Project** on the main menu.
 
+<div className="themed-image">
+  <img src="/img/screenshots/import-project-light.webp" alt="Import & Create Project sheet with Jamf Compliance Editor and mSCP 2.0 Project options" className="img-light" />
+  <img src="/img/screenshots/import-project-dark.webp" alt="Import & Create Project sheet with Jamf Compliance Editor and mSCP 2.0 Project options" className="img-dark" />
+</div>
+
 <div className="output-types-grid">
   <div className="output-type-card">
     <div className="output-type-card__header">
       <span className="output-type-card__icon">📥</span>
       <h3>Jamf Compliance Editor (.jce)</h3>
     </div>
-    <p>Import a <code>.jce</code> file to auto-detect the platform, version, compliance framework, and rule exclusions. MACE shows a confidence rating and lets you verify or override each setting before it builds the project. JCE files only store which rules are included or excluded, so customized rule content doesn't come across.</p>
+    <p>Import a <code>.jce</code> file saved by Jamf Compliance Editor 1.0 or 2.0. MACE detects the platform, OS version, compliance framework, and excluded rules for both formats, shows a High, Medium, or Low confidence rating, and lets you verify or override the platform, version, and framework before it builds the project. JCE files only store which rules are included or excluded, so customized rule content doesn't come across.</p>
+  </div>
+  <div className="output-type-card">
+    <div className="output-type-card__header">
+      <span className="output-type-card__icon">🗂️</span>
+      <h3>mSCP 2.0 Project</h3>
+    </div>
+    <p>Pick an mSCP 2.0 project folder and MACE brings in the baseline's included and excluded rules, custom ODVs, edited rules, and custom rules. The new project is built on MACE's current mSCP rules, so only your changes are carried over. A badge shows how sure MACE is of the framework, from <strong>Framework confirmed</strong> to <strong>Best guess</strong>, and you can pick a different one before importing.</p>
   </div>
 </div>
 
+The review screen shows the detected format and the rule count for the selected framework. Imports create macOS, iOS/iPadOS, and visionOS projects; the Application platform isn't offered here.
+
 :::note
-Imports are read-only and never modify the original files. Only macOS 14 (Sonoma) and later projects are supported. Importing from **mSCP 1.0 rule folders** is still marked Coming Soon.
+Imports are read-only and never modify the original files. The import sheet lists the OS versions that can be imported. If an mSCP 2.0 project targets one that isn't supported, the review screen asks you to choose a platform and version, and a JCE file for a macOS version older than 14 is brought in as macOS 14 (Sonoma). mSCP 1.x folders can't be imported.
 :::
 
 ## Opening Projects

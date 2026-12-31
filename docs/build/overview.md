@@ -349,7 +349,7 @@ The **Local Build** screen has two columns. **Build Output** on the right is the
       <strong>Compliance Reporting &amp; Other MDM Files</strong>
     </div>
     <p>Per-vendor artifacts that read each Mac's latest audit results and report its compliance status to your MDM, for Smart Groups and dashboards. One build writes a script for every vendor, so you keep the ones your MDM uses and ignore the rest. They land in <code>build/extension_attributes</code> alongside a README with setup steps:</p>
-    <p><strong>Jamf Pro</strong> extension attribute · <strong>Intune</strong> custom attribute · <strong>Workspace ONE</strong> sensor and custom attribute · <strong>Iru</strong> custom attribute · <strong>Addigy</strong> custom fact · <strong>Fleet</strong> osquery policies (<code>.sql</code>)</p>
+    <p><strong>Jamf Pro</strong> extension attribute · <strong>Intune</strong> custom attribute · <strong>Workspace ONE</strong> sensor and custom attribute · <strong>Iru</strong> custom attribute · <strong>Addigy</strong> custom fact · <strong>Scalefusion</strong> custom property · <strong>Fleet</strong> osquery policies (<code>.sql</code>)</p>
     <p>They read the results the compliance script leaves behind, so that script has to be running on the Mac. The same switch also writes <strong>Fleet GitOps</strong> files to <code>build/fleet_gitops</code>: this build's profiles, scripts, and declarations in a <code>lib/</code> tree plus the matching YAML entries to merge into your repo. macOS only.</p>
   </div>
   <div className="build-option-item">
@@ -357,7 +357,7 @@ The **Local Build** screen has two columns. **Build Output** on the right is the
       <span className="build-option-item__icon">📱</span>
       <strong>DDM Declarations</strong>
     </div>
-    <p>Writes rules that have a DDM form as <code>.json</code> declarations under <code>build/</code>. DDM is Apple's newer management protocol, where the Mac enforces the declared state itself. Most of these rules also have a profile payload or script fix, so they're enforced either way. A few are DDM only, and the build pane names them. Few MDMs accept declaration files for direct import today, so check that yours does. MACE delivers them itself only through Export to Fleet.</p>
+    <p>Writes rules that have a DDM form as <code>.json</code> declarations under <code>build/</code>. DDM is Apple's newer management protocol, where the Mac enforces the declared state itself. Most of these rules also have a profile payload or script fix, so they're enforced either way. A few are DDM only, and the build pane names them. Not every MDM accepts declaration files for direct import, so check that yours does. MACE delivers them itself through its Fleet, Jamf Pro (Blueprints), Intune, and Scalefusion uploads. See <a href="/docs/build/ddm#deploying-ddm">Deploying DDM</a>.</p>
   </div>
   <div className="build-option-item">
     <div className="build-option-item__header">
@@ -516,7 +516,7 @@ The `MACE` prefix on individual files comes from the Name or Prefix field on eac
     <span className="build-step__number">3</span>
     <div className="build-step__content">
       <strong>Choose a destination</strong>
-      <span>In the sidebar, pick <strong>Local Build</strong>, or one of the <strong>MDM Upload</strong> entries (Jamf Pro, Workspace ONE, Intune, Fleet, Iru, Addigy) to upload directly. <strong>Don't see your MDM?</strong> opens a request</span>
+      <span>In the sidebar, pick <strong>Local Build</strong>, or one of the <strong>MDM Upload</strong> entries (Jamf Pro, Workspace ONE, Intune, Fleet, Iru, Addigy, Scalefusion) to upload directly. <strong>Don't see your MDM?</strong> opens a request</span>
     </div>
   </div>
   <div className="build-step">
@@ -556,7 +556,8 @@ In addition to generating files locally, the Build Hub can upload your complianc
       <span className="build-option-item__icon">🟢</span>
       <strong>Jamf Pro</strong>
     </div>
-    <p>Connect to your Jamf Pro server with API Client credentials or username/password. MACE generates scripts, profiles, and the extension attribute, then uploads them to Jamf's Scripts, Configuration Profiles, and Extension Attributes objects automatically. Profiles can be combined or split per payload type, scripts per rule. It can also create <strong>Smart Groups</strong> (Compliant and Non-Compliant), an <strong>Audit Policy</strong> on a schedule, pick a <strong>Category</strong> and <strong>Site</strong>, and upload the Audit Preferences or JSON schema. Password policy and FileVault go up as native payloads.</p>
+    <p>Connect with <strong>Jamf Integrations</strong> (the default), an <strong>API Client</strong>, or a username and password. Jamf Integrations signs in through an integration created in Jamf Account, so it asks for the Region, Platform Environment ID, Client ID, and Client Secret instead of a Jamf Pro URL. Each method keeps its own saved servers. MACE generates scripts, profiles, and the extension attribute, then uploads them to Jamf's Scripts, Configuration Profiles, and Extension Attributes objects automatically. Profiles can be combined or split per payload type, scripts per rule. It can also create <strong>Smart Groups</strong> (Compliant and Non-Compliant), an <strong>Audit Policy</strong> on a schedule, pick a <strong>Category</strong> and <strong>Site</strong>, and upload the Audit Preferences or JSON schema. Password policy and FileVault go up as native payloads.</p>
+    <p>On macOS projects, with Jamf Integrations selected and Configuration Profiles turned on, rules that have a DDM declaration upload as a <strong>Jamf Blueprint</strong>, each sent as a Custom Declaration exactly as mSCP defines it. Combined creates one blueprint and Individual creates one per declaration type. <strong>Blueprint Scope</strong> points it at an empty computer group named MACE Staging, or at a device group you pick, and blueprints are created as drafts, so nothing reaches a Mac until you deploy them in Jamf. Rules whose declaration points at configuration files (SSH and PAM) stay in the compliance script. API Client and username/password can't create Blueprints.</p>
     <p>In <strong>Advanced</strong> mode MACE uploads the offline installer, uninstaller, and suppression profile, and the audit policy runs once per computer.</p>
   </div>
   <div className="build-option-item">
@@ -572,6 +573,7 @@ In addition to generating files locally, the Build Hub can upload your complianc
       <strong>Intune</strong>
     </div>
     <p>Connect with the Directory (tenant) ID, Application (client) ID, and client secret from the Entra admin center. MACE generates compliance scripts with a Script Frequency, Settings Catalog profiles, custom attributes, and an optional <strong>Compliance Policy</strong> that marks Macs noncompliant when rules fail, with assignment filters. Configure naming and select which artifacts to push.</p>
+    <p>Intune uploads also deliver <strong>DDM</strong>. Rules with a DDM declaration are checked against your tenant's Settings Catalog, and the ones Intune has a matching setting for upload as DDM policies in place of their profile or script form. Rules with no match keep their profile or script form and are listed in the review. The Settings Catalog option applies to macOS projects only.</p>
   </div>
   <div className="build-option-item">
     <div className="build-option-item__header">
@@ -592,14 +594,21 @@ In addition to generating files locally, the Build Hub can upload your complianc
       <span className="build-option-item__icon">🔴</span>
       <strong>Fleet</strong>
     </div>
-    <p>Connect with an API token or email and password. MACE deploys profiles, audit preferences, scripts, <strong>DDM declarations</strong>, labels, and a combined or per-rule <strong>Compliance Policy</strong> with a Failed Rules report. <strong>Hold for Scoping</strong> targets an empty staging label so nothing reaches hosts until you scope it, and a custom profile prefix or name lets you stage rollouts side by side. A GitOps kit is written with every export.</p>
+    <p>Connect with an API token or email and password. MACE deploys profiles, audit preferences, scripts, <strong>DDM declarations</strong>, labels, and a combined or per-rule <strong>Compliance Policy</strong> with a Failed Rules report. <strong>Hold for Scoping</strong> targets an empty staging label so nothing reaches hosts until you scope it, and a custom profile prefix or name lets you stage rollouts side by side. A GitOps kit is written with every export. MACE detects the Fleet server version when it connects and adjusts its API calls, so Fleet 4 and Fleet 5 servers both work.</p>
+  </div>
+  <div className="build-option-item">
+    <div className="build-option-item__header">
+      <span className="build-option-item__icon">🟩</span>
+      <strong>Scalefusion</strong>
+    </div>
+    <p>Connect with your region's Scalefusion API URL and a Developer API key. MACE uploads profiles (combined, or one per preference domain), the audit exemption profile, <strong>DDM declarations</strong>, the compliance script with a run schedule (once on publish, at every login, or daily at a set time), and a <strong>Compliance Property</strong> that reports each device's compliance status. <strong>File Based Rules</strong> also ships the SSH, sudo, and PAM declarations once you host their config file zips and enter the Assets URL. Everything can be published to a <strong>Device Profile</strong> or left unpublished, and a repeat upload matches existing items by name and replaces them instead of creating duplicates. Scalefusion allows 30 API requests a minute, so a large Individual-mode upload can take several minutes.</p>
   </div>
 </div>
 
 <div className="explanation-box">
   <h4>Local Build vs MDM Export</h4>
   <p><strong>Local Build</strong> generates files to a folder on your Mac. You then upload them to your MDM manually.</p>
-  <p><strong>MDM Export</strong> generates the same files and uploads them directly to your MDM in one step. Every MDM follows the same <strong>Settings → Review → Upload → Verify</strong> flow: saved servers live in the Keychain, <strong>Test</strong> checks the connection and permissions, the Review screen shows exactly what will be sent and nothing goes up until you confirm, and after the upload MACE verifies each object on the server. An activity history is kept per project, and an archive of every upload lands in a folder such as <code>jamf_uploads/</code> next to <code>build/</code>. Each MDM has its own options and connection settings, while the Baseline Name is shared with Local Build.</p>
+  <p><strong>MDM Export</strong> generates the same files and uploads them directly to your MDM in one step. Every MDM follows the same <strong>Settings → Review → Upload → Verify</strong> flow: saved servers live in the Keychain, <strong>Test</strong> checks the connection and permissions, the <strong>Required Access</strong> list on each tab shows the permissions the upload needs (it stays open while you switch to your MDM console), the Review screen shows exactly what will be sent and nothing goes up until you confirm, and after the upload MACE verifies each object on the server. An activity history is kept per project, and an archive of every upload lands in a folder such as <code>jamf_uploads/</code> next to <code>build/</code>. Each MDM has its own options and connection settings, while the Baseline Name is shared with Local Build.</p>
 </div>
 
 ## What's Next?
